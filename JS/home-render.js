@@ -1,22 +1,81 @@
-function rtBuildFeatured(item){const rec=item.verdict||{};return('<section class="rt-featured reveal" aria-label="Featured review">'+
-'<a class="rt-featured-media" href="'+item.url+'">'+
-'<img src="'+item.reviewImage+'" alt="" loading="lazy" width="700" height="394" onerror="rtImgFallback(this)">'+
-'</a>'+
-'<div class="rt-featured-body">'+
-'<span class="rt-eyebrow">Editor’s Pick</span>'+
-'<h3 class="rt-featured-title"><a href="'+item.url+'">'+rtEscapeHtml(item.title)+'</a></h3>'+
-(rec.finalRating?'<span class="rt-featured-rating">'+rtEscapeHtml(rec.finalRating)+'</span>':'')+
-(rec.verdictText?'<p class="rt-featured-quote">“'+rtEscapeHtml(rec.verdictText)+'”</p>':'<p class="rt-featured-quote">'+rtEscapeHtml(item.desc||'')+'</p>')+
-'<a class="rt-featured-cta" href="'+item.url+'">Read the Full Review &#8594;</a>'+
-'</div>'+
-'</section>');}
-document.addEventListener('DOMContentLoaded',function(){const mount=document.getElementById('rt-home-dynamic');if(!mount)return;const all=rtBuildMediaIndex();const editors=all.filter(function(d){return d.editorsPick;});const hiddenGems=all.filter(function(d){return d.hiddenGem;}).slice(0,4);const franchiseMap={};all.forEach(function(d){if(!d.franchise)return;(franchiseMap[d.franchise.name]=franchiseMap[d.franchise.name]||[]).push(d);});const franchises=Object.keys(franchiseMap).map(function(name){return{name:name,items:franchiseMap[name].sort(function(a,b){return(a.franchise.order||0)-(b.franchise.order||0);})};}).filter(function(f){return f.items.length>1;});let html='';if(editors.length){const featured=editors.slice().sort(function(a,b){return rtOverallScore(b)-rtOverallScore(a);})[0];const rest=editors.filter(function(d){return d.slug!==featured.slug;}).slice(0,4);html+=rtBuildFeatured(featured);if(rest.length)html+=rtCardRow('editors-picks','Editor’s Picks','More From the Editor','The rest of what we’d point you to first.',rest,'collections.html#editors-picks');}
-if(hiddenGems.length)html+=rtCardRow('hidden-gems','Worth Seeking Out','Hidden Gems','Great films, comics, and games that never got the audience they deserved.',hiddenGems,'collections.html#hidden-gems');if(franchises.length){html+='<section class="rt-section reveal" id="franchise-spotlights">'+
-'<div class="rt-section-head"><div><span class="rt-eyebrow">Watch Order</span><h2>Franchise Spotlights</h2></div>'+
-'<p class="rt-section-sub">Every entry from a franchise we\'ve covered, in watch order.</p></div>'+
-franchises.map(function(f){return'<div class="rt-franchise-block">'+
-'<h3 class="rt-franchise-name">'+rtEscapeHtml(f.name)+'</h3>'+
-'<div class="rt-recommend-grid">'+f.items.map(rtPosterCard).join('')+'</div>'+
-'</div>';}).join('')+
-'</section>';}
-mount.innerHTML=html;rtObserveReveals(mount);});
+/* Homepage sections built from the review data: featured pick, picks, hidden gems, franchises. */
+
+function rtBuildFeatured(item) {
+    return '<section class="rt-featured reveal" aria-label="Featured review">' +
+        '<a class="rt-featured-media" href="' + item.url + '" tabindex="-1" aria-hidden="true">' +
+            '<img src="' + item.reviewImage + '" alt="" loading="lazy" width="700" height="394" onerror="rtImgFallback(this)">' +
+        '</a>' +
+        '<div class="rt-featured-body">' +
+            '<span class="rt-eyebrow">Editor’s Pick</span>' +
+            '<h2 class="rt-featured-title"><a href="' + item.url + '">' + rtEscapeHtml(item.title) + '</a></h2>' +
+            '<span class="rt-featured-rating" role="img" aria-label="' + item.rating + ' out of 5 stars">' + rtStars(item.rating) + '</span>' +
+            '<p class="rt-featured-quote">' + rtEscapeHtml(item.featuredQuote || item.desc) + '</p>' +
+            '<a class="rt-featured-cta" href="' + item.url + '">Read the Full Review &#8594;</a>' +
+        '</div>' +
+    '</section>';
+}
+
+function rtFranchises(items) {
+    const byName = {};
+    items.forEach(function (d) {
+        if (d.franchise) (byName[d.franchise.name] = byName[d.franchise.name] || []).push(d);
+    });
+    return Object.keys(byName)
+        .filter(function (name) { return byName[name].length > 1; })
+        .map(function (name) {
+            return {
+                name: name,
+                items: byName[name].sort(function (a, b) { return a.franchise.order - b.franchise.order; })
+            };
+        });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    const mount = document.getElementById('rt-home-dynamic');
+    if (!mount) return;
+
+    const all = rtBuildMediaIndex();
+    const picks = all.filter(function (d) { return d.editorsPick; }).sort(function (a, b) { return a.editorsPick - b.editorsPick; });
+    const hiddenGems = all.filter(function (d) { return d.hiddenGem; });
+    const franchises = rtFranchises(all);
+
+    let html = '';
+    if (picks.length) {
+        html += rtBuildFeatured(picks[0]);
+        html += rtCardRow('editors-picks', 'More Editor’s Picks', 'The rest of what we’d point you to first.', picks.slice(1, 7));
+    }
+    html += rtCardRow('hidden-gems', 'Hidden Gems', 'Great work that never got the audience it deserved.', hiddenGems.slice(0, 6));
+    if (franchises.length) {
+        html += '<section class="rt-section reveal" id="franchise-spotlights">' +
+            rtSectionHead('Franchise Spotlights', 'Every entry we’ve covered, in watch order.') +
+            '<div class="rt-franchise-grid">' +
+                franchises.map(function (f) {
+                    return '<div class="rt-franchise-block">' +
+                        '<h3 class="rt-franchise-name">' + rtEscapeHtml(f.name) + '</h3>' +
+                        '<div class="rt-recommend-grid">' + f.items.map(rtPosterCard).join('') + '</div>' +
+                    '</div>';
+                }).join('') +
+            '</div>' +
+        '</section>';
+    }
+
+    mount.innerHTML = html;
+    rtObserveReveals(mount);
+
+    /* "48 reviews" on the browse tiles */
+    const COUNTS = { movies: allReviews.length, games: allGames.length, comics: allComics.length, articles: allArticles.length };
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+        const kind = el.dataset.count;
+        el.textContent = COUNTS[kind] + (kind === 'articles' ? ' articles' : ' reviews');
+    });
+
+    document.getElementById('recent-posts-grid').innerHTML = allArticles.slice()
+        .sort(function (a, b) { return b.date.localeCompare(a.date); })
+        .slice(0, 4)
+        .map(function (a) {
+            return '<a href="' + a.url + '" class="popular-post-card">' +
+                '<img src="' + a.image + '" alt="" width="400" height="225" loading="lazy" decoding="async">' +
+                '<span class="rt-eyebrow">' + a.type + '</span>' +
+                '<span class="popular-post-title">' + rtEscapeHtml(a.title) + '</span></a>';
+        }).join('');
+});

@@ -2,60 +2,54 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script>if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
-    <script src="../JS/img-fallback.js"></script>
-    <link rel="icon" type="image/png" href="../favicon.png">
-    <link rel="apple-touch-icon" href="../favicon.png">
+    <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark")})()</script>
+    <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="manifest" href="../manifest.json">
+    <link rel="alternate" type="application/rss+xml" title="Reel Talk" href="../feed.xml">
+    <meta name="theme-color" content="#CF9FFF">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>God of War (2018) Review - Reel Talk</title>
     <meta name="description" content="God of War 2018 is the best father-son story in gaming. The combat is exceptional and the performances are extraordinary. The middle third is where it loses pace.">
     <link rel="stylesheet" href="../CSS/style.css">
     <link rel="stylesheet" href="../CSS/components.css">
-    <link rel="stylesheet" href="../CSS/reviews.css">
     <link rel="stylesheet" href="../CSS/review_details.css">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Reel Talk">
     <meta property="og:title" content="God of War (2018) Review - Reel Talk">
     <meta property="og:description" content="God of War 2018 is the best father-son story in gaming. The combat is exceptional and the performances are extraordinary. The middle third is where it loses pace.">
     <meta property="og:url" content="https://reeltalkhub.com/Games/god-of-war.html">
-    <meta property="og:image" content="https://reeltalkhub.com/Images/Game/Review/god-of-war review.webp">
+    <meta property="og:image" content="https://reeltalkhub.com/Images/Game/Review/god-of-war%20review.webp">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="God of War (2018) Review - Reel Talk">
-    <meta name="twitter:description" content="God of War 2018 is the best father-son story in gaming. The combat is exceptional and the performances are extraordinary. The middle third is where it loses pace.">
-    <meta name="twitter:image" content="https://reeltalkhub.com/Images/Game/Review/god-of-war review.webp">
     <link rel="canonical" href="https://reeltalkhub.com/Games/god-of-war.html">
 </head>
 <body>
-    <header>
-        <div class="Header_Image">
-            <img src="../Images/Main/Reel Talk Logo Clear.webp" alt="Reel Talk Logo" width="100" height="100"/>
-        </div>
-        <div class="Header_Title">
-            <p class="Header_Title_text">All Things Screen & Play</p>
-        </div>
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <img src="../Images/Main/Reel Talk Logo Clear.webp" alt="" width="52" height="52">
+            <span class="brand-text"><span class="brand-name">Reel Talk</span><span class="brand-tag">All Things Screen &amp; Play</span></span>
+        </a>
+        <nav class="subheader" aria-label="Main">
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../reviews.html">Movies</a>
+                <a href="../games.html">Games</a>
+                <a href="../comics.html">Comics</a>
+                <a href="../articles.html">Articles</a>
+            </div>
+        </nav>
     </header>
-    <nav class="subheader">
-        <a href="../index.html">Home</a>
-        <a href="../reviews.html">Movie Reviews</a>
-        <a href="../games.html">Game Reviews</a>
-        <a href="../comics.html">Comic Reviews</a>
-        <a href="../articles.html">Articles</a>
-        <a href="../collections.html">Collections</a>
-    </nav>
 
     <main>
     <article class="movie-review">
         <h1>God of War</h1>
-        <h3>Do Not Be Sorry. Be Better.</h3>
-        <h4>Action/Adventure ‧ Santa Monica Studio ‧ PS4 ‧ 2018 ‧ 8 min read</h4>
+        <p class="review-tagline">Do Not Be Sorry. Be Better.</p>
+        <p class="review-meta">Action/Adventure ‧ Santa Monica Studio ‧ PS4 ‧ 2018 ‧ 8 min read ‧ Reviewed February 20, 2026</p>
 
-        <div class="review-rating">
-            <span class="rating-label">Rating</span>
+        <div class="review-rating" role="img" aria-label="Rating: 4.5 out of 5 stars">
             <span class="rating-stars">★★★★½</span>
             <span class="rating-score">4.5 / 5</span>
         </div>
-        <div class="rt-panel-reserve" id="rt-panel-reserve"></div>
         <img fetchpriority="high" src="../Images/Game/Review/god-of-war review.webp" alt="God of War (2018) review image" width="893" height="446"/>
         <p class="top_quote">
             "Do not be sorry. Be better."
@@ -88,12 +82,15 @@
 
     <div id="rt-related-mount"></div>
 
-    <script src="../JS/games-data.js"></script><script src="../JS/review-components.js"></script>
-    <script src="../JS/reviews-data.js"></script><script src="../JS/comics-data.js"></script><script src="../JS/articles-data.js"></script><script defer src="../JS/nav.js"></script>
-<script defer src="../JS/analytics.js"></script>
 </main>
 
     <div id="rt-footer-mount"></div>
-    <script defer src="../JS/newsletter.js"></script>
+    <script defer src="../JS/shared.js"></script>
+    <script defer src="../JS/reviews-data.js"></script>
+    <script defer src="../JS/comics-data.js"></script>
+    <script defer src="../JS/games-data.js"></script>
+    <script defer src="../JS/review-components.js"></script>
+    <script defer src="../JS/nav.js"></script>
+    <script defer src="../JS/analytics.js"></script>
 </body>
 </html>

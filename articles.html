@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script>if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
-    <script src="JS/img-fallback.js"></script>
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="apple-touch-icon" href="favicon.png">
+    <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark")})()</script>
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
+    <link rel="alternate" type="application/rss+xml" title="Reel Talk" href="feed.xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Essays, rankings, and editorials on film, games, and storytelling.">
     <title>Articles - Reel Talk</title>
@@ -20,39 +20,35 @@
     <meta property="og:url" content="https://reeltalkhub.com/articles.html">
     <meta property="og:image" content="https://reeltalkhub.com/Images/Article/Main/Costume%20Article.webp">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Articles - Reel Talk">
-    <meta name="twitter:description" content="Essays, rankings, and editorials on film, games, and storytelling.">
-    <meta name="twitter:image" content="https://reeltalkhub.com/Images/Article/Main/Costume%20Article.webp">
     <link rel="canonical" href="https://reeltalkhub.com/articles.html">
     <meta name="theme-color" content="#CF9FFF">
 </head>
 
 <body>
-    <header>
-        <div class="Header_Image">
-            <img src="Images/Main/Reel Talk Logo Clear.webp" alt="Reel Talk Logo" width="100" height="100"/>
-        </div>
-        <div class="Header_Title">
-            <p class="Header_Title_text">All Things Screen & Play</p>
-        </div>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="Images/Main/Reel Talk Logo Clear.webp" alt="" width="52" height="52">
+            <span class="brand-text"><span class="brand-name">Reel Talk</span><span class="brand-tag">All Things Screen &amp; Play</span></span>
+        </a>
+        <nav class="subheader" aria-label="Main">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="reviews.html">Movies</a>
+                <a href="games.html">Games</a>
+                <a href="comics.html">Comics</a>
+                <a href="articles.html">Articles</a>
+            </div>
+        </nav>
     </header>
-    <nav class="subheader">
-        <a href="index.html">Home</a>
-        <a href="reviews.html">Movie Reviews</a>
-        <a href="games.html">Game Reviews</a>
-        <a href="comics.html">Comic Reviews</a>
-        <a href="articles.html">Articles</a>
-        <a href="collections.html">Collections</a>
-    </nav>
 
     <main>
         <div class="feed-header">
             <h1 class="feed-title">Articles</h1>
             <p class="feed-desc">Essays, rankings, and editorials on film, games, and storytelling.</p>
-            <div class="filter-tabs">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="Commentary">Commentary</button>
-                <button class="filter-btn" data-filter="Ranking">Rankings</button>
+            <div class="filter-tabs" role="group" aria-label="Filter">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="Commentary">Commentary</button>
+                <button type="button" class="filter-btn" data-filter="Ranking">Rankings</button>
             </div>
         </div>
         <div class="articles-feed" id="articles-feed"></div>
@@ -60,10 +56,11 @@
 
     <div id="rt-footer-mount"></div>
 
+    <script defer src="JS/shared.js"></script>
+
     <script defer src="JS/articles-data.js"></script>
     <script defer src="JS/articles-feed.js"></script>
-    <script src="JS/reviews-data.js"></script><script src="JS/comics-data.js"></script><script src="JS/games-data.js"></script><script defer src="JS/nav.js"></script>
-    <script defer src="JS/newsletter.js"></script>
-<script defer src="JS/analytics.js"></script>
+    <script defer src="JS/nav.js"></script>
+    <script defer src="JS/analytics.js"></script>
 </body>
 </html>

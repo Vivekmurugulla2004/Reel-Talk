@@ -2,46 +2,42 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script>if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
-    <script src="JS/img-fallback.js"></script>
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="apple-touch-icon" href="favicon.png">
+    <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark")})()</script>
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
+    <link rel="alternate" type="application/rss+xml" title="Reel Talk" href="feed.xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About - Reel Talk</title>
-    <meta name="description" content="Reel Talk is a place for honest opinions about movies, comics, and games - reviews, rankings, and collections with a simple five-star rating and no filler.">
+    <meta name="description" content="Reel Talk is a place for honest opinions about movies, comics, and games - reviews, rankings, and articles with a simple five-star rating and no filler.">
     <link rel="stylesheet" href="CSS/style.css">
     <link rel="stylesheet" href="CSS/components.css">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Reel Talk">
     <meta property="og:title" content="About - Reel Talk">
-    <meta property="og:description" content="Reel Talk is a place for honest opinions about movies, comics, and games - reviews, rankings, and collections with a simple five-star rating and no filler.">
+    <meta property="og:description" content="Reel Talk is a place for honest opinions about movies, comics, and games - reviews, rankings, and articles with a simple five-star rating and no filler.">
     <meta property="og:url" content="https://reeltalkhub.com/about.html">
     <meta property="og:image" content="https://reeltalkhub.com/Images/Main/Reel%20Talk%20Logo%20Clear.webp">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="About - Reel Talk">
-    <meta name="twitter:description" content="Reel Talk is a place for honest opinions about movies, comics, and games - reviews, rankings, and collections with a simple five-star rating and no filler.">
-    <meta name="twitter:image" content="https://reeltalkhub.com/Images/Main/Reel%20Talk%20Logo%20Clear.webp">
     <link rel="canonical" href="https://reeltalkhub.com/about.html">
     <meta name="theme-color" content="#CF9FFF">
 </head>
 <body>
-    <header>
-        <div class="Header_Image">
-            <img src="Images/Main/Reel Talk Logo Clear.webp" alt="Reel Talk Logo" width="100" height="100"/>
-        </div>
-        <div class="Header_Title">
-            <p class="Header_Title_text">All Things Screen & Play</p>
-        </div>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="Images/Main/Reel Talk Logo Clear.webp" alt="" width="52" height="52">
+            <span class="brand-text"><span class="brand-name">Reel Talk</span><span class="brand-tag">All Things Screen &amp; Play</span></span>
+        </a>
+        <nav class="subheader" aria-label="Main">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="reviews.html">Movies</a>
+                <a href="games.html">Games</a>
+                <a href="comics.html">Comics</a>
+                <a href="articles.html">Articles</a>
+            </div>
+        </nav>
     </header>
-    <nav class="subheader">
-        <a href="index.html">Home</a>
-        <a href="reviews.html">Movie Reviews</a>
-        <a href="games.html">Game Reviews</a>
-        <a href="comics.html">Comic Reviews</a>
-        <a href="articles.html">Articles</a>
-        <a href="collections.html">Collections</a>
-    </nav>
 
     <main>
         <div class="about-wrapper">
@@ -49,7 +45,7 @@
             <div class="about-section">
                 <h1>About Reel Talk</h1>
                 <p>
-                    Reel Talk is a place for honest opinions about movies, comics, games, and the stories behind them. Every review here comes from actually finishing the thing and having a real reaction to it - not a synopsis, not a diplomatic list of pros and cons, just an argument for why it works or why it doesn't.
+                    Reel Talk is a place for honest opinions about movies, comics, games, and the stories behind them. Every review here comes from actually finishing the thing and having a real reaction to it — not a synopsis, not a diplomatic list of pros and cons, just an argument for why it works or why it doesn't.
                 </p>
                 <p>Here on Reel Talk, you'll find:</p>
                 <ul>
@@ -57,21 +53,20 @@
                     <li>Comic reviews spanning different eras, creators, and styles</li>
                     <li>Game reviews focused on narrative, design, and overall experience</li>
                     <li>Articles and rankings for the arguments too big to fit inside a single review</li>
-                    <li>Collections that group everything by mood or theme instead of by date</li>
                 </ul>
             </div>
 
             <div class="about-section">
                 <h2>The Rating</h2>
                 <p>
-                    The rating is simple: stars out of five. That's the whole system. Everything else on a review page - a favorite scene, a standout performance, a piece of trivia - is there because it's worth knowing, not because you need it to understand the score.
+                    The rating is simple: stars out of five. That's the whole system.
                 </p>
             </div>
 
             <div class="about-section">
                 <h2>Why Movies, Comics, and Games Share a Site</h2>
                 <p>
-                    They're telling the same kinds of stories through different tools, and a good story is worth talking about no matter which format it showed up in. That's the only real editorial rule here - no comment section, no algorithm, just reviews written by someone who cares more about getting the argument right than being nice about it.
+                    They're telling the same kinds of stories through different tools, and a good story is worth talking about no matter which format it showed up in. That's the only real editorial rule here — no comment section, no algorithm, just reviews written by someone who cares more about getting the argument right than being nice about it.
                 </p>
                 <div class="about-links-row">
                     <a href="https://boxd.it/4HvP3" target="_blank" rel="noopener" class="about-link-pill">Letterboxd</a>
@@ -84,8 +79,9 @@
 
     <div id="rt-footer-mount"></div>
 
-    <script src="JS/reviews-data.js"></script><script src="JS/comics-data.js"></script><script src="JS/games-data.js"></script><script src="JS/articles-data.js"></script><script defer src="JS/nav.js"></script>
-    <script defer src="JS/newsletter.js"></script>
-<script defer src="JS/analytics.js"></script>
+    <script defer src="JS/shared.js"></script>
+
+    <script defer src="JS/nav.js"></script>
+    <script defer src="JS/analytics.js"></script>
 </body>
 </html>

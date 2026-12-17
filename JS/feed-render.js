@@ -1,2 +1,25 @@
-function renderFeed(items,opts){const grid=document.getElementById(opts.gridId||'review-grid');if(!grid)return;items.forEach(function(item){const card=document.createElement('div');card.className=opts.filterClass(item);card.innerHTML='<a class="cover-link" href="'+item.url+'"><img loading="lazy" src="'+item.poster+'" alt="'+item.title+' cover" width="225" height="337" onerror="rtImgFallback(this)"></a>'+
-'<a href="'+item.url+'">'+item.title+'</a>';grid.appendChild(card);});}
+/* Fills a review listing page. <div id="review-grid" data-feed="movies|games|comics">. Needs rt-cards.js. */
+(function () {
+    const grid = document.getElementById('review-grid');
+    const FEEDS = {
+        movies: function () { return allReviews; },
+        games: function () { return allGames; },
+        comics: function () { return allComics; }
+    };
+    const items = FEEDS[grid.dataset.feed]();
+    items.forEach(function (item, i) {
+        const rating = item.rating;
+        const title = rtEscapeHtml(item.title);
+        const card = document.createElement('div');
+        card.className = [item.platform, item.publisher].concat(item.categories || []).filter(Boolean).join(' ');
+        card.dataset.date = item.date;
+        card.dataset.rating = rating;
+        card.innerHTML =
+            '<a class="cover-link" href="' + item.url + '" tabindex="-1" aria-hidden="true">' +
+                '<img loading="' + (i < 8 ? 'eager' : 'lazy') + '" decoding="async" src="' + item.poster + '" alt="" data-title="' + title + '" width="225" height="337" onerror="rtImgFallback(this)">' +
+                '<span class="card-stars">' + rtStars(rating) + '</span>' +
+            '</a>' +
+            '<a href="' + item.url + '" aria-label="' + title + ', ' + rating + ' out of 5 stars">' + title + '</a>';
+        grid.appendChild(card);
+    });
+})();

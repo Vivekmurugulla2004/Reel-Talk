@@ -2,60 +2,54 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script>if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
-    <script src="../JS/img-fallback.js"></script>
-    <link rel="icon" type="image/png" href="../favicon.png">
-    <link rel="apple-touch-icon" href="../favicon.png">
+    <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark")})()</script>
+    <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="manifest" href="../manifest.json">
+    <link rel="alternate" type="application/rss+xml" title="Reel Talk" href="../feed.xml">
+    <meta name="theme-color" content="#CF9FFF">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ghost of Tsushima (PS4) Review - Reel Talk</title>
     <meta name="description" content="Ghost of Tsushima asks whether honor is worth dying for when survival requires abandoning it. It is the best open-world game of its generation.">
     <link rel="stylesheet" href="../CSS/style.css">
     <link rel="stylesheet" href="../CSS/components.css">
-    <link rel="stylesheet" href="../CSS/reviews.css">
     <link rel="stylesheet" href="../CSS/review_details.css">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Reel Talk">
     <meta property="og:title" content="Ghost of Tsushima (PS4) Review - Reel Talk">
     <meta property="og:description" content="Ghost of Tsushima asks whether honor is worth dying for when survival requires abandoning it. It is the best open-world game of its generation.">
     <meta property="og:url" content="https://reeltalkhub.com/Games/ghost-of-tsushima.html">
-    <meta property="og:image" content="https://reeltalkhub.com/Images/Game/Review/ghost-of-tsushima review.webp">
+    <meta property="og:image" content="https://reeltalkhub.com/Images/Game/Review/ghost-of-tsushima%20review.webp">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Ghost of Tsushima (PS4) Review - Reel Talk">
-    <meta name="twitter:description" content="Ghost of Tsushima asks whether honor is worth dying for when survival requires abandoning it. It is the best open-world game of its generation.">
-    <meta name="twitter:image" content="https://reeltalkhub.com/Images/Game/Review/ghost-of-tsushima review.webp">
     <link rel="canonical" href="https://reeltalkhub.com/Games/ghost-of-tsushima.html">
 </head>
 <body>
-    <header>
-        <div class="Header_Image">
-            <img src="../Images/Main/Reel Talk Logo Clear.webp" alt="Reel Talk Logo" width="100" height="100"/>
-        </div>
-        <div class="Header_Title">
-            <p class="Header_Title_text">All Things Screen & Play</p>
-        </div>
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <img src="../Images/Main/Reel Talk Logo Clear.webp" alt="" width="52" height="52">
+            <span class="brand-text"><span class="brand-name">Reel Talk</span><span class="brand-tag">All Things Screen &amp; Play</span></span>
+        </a>
+        <nav class="subheader" aria-label="Main">
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../reviews.html">Movies</a>
+                <a href="../games.html">Games</a>
+                <a href="../comics.html">Comics</a>
+                <a href="../articles.html">Articles</a>
+            </div>
+        </nav>
     </header>
-    <nav class="subheader">
-        <a href="../index.html">Home</a>
-        <a href="../reviews.html">Movie Reviews</a>
-        <a href="../games.html">Game Reviews</a>
-        <a href="../comics.html">Comic Reviews</a>
-        <a href="../articles.html">Articles</a>
-        <a href="../collections.html">Collections</a>
-    </nav>
 
     <main>
     <article class="movie-review">
         <h1>Ghost of Tsushima</h1>
-        <h3>The Samurai Is Gone. The Ghost Remains.</h3>
-        <h4>Action/Adventure ‧ Sucker Punch Productions ‧ PS4 ‧ 2020 ‧ 8 min read</h4>
+        <p class="review-tagline">The Samurai Is Gone. The Ghost Remains.</p>
+        <p class="review-meta">Action/Adventure ‧ Sucker Punch Productions ‧ PS4 ‧ 2020 ‧ 8 min read ‧ Reviewed January 25, 2026</p>
 
-        <div class="review-rating">
-            <span class="rating-label">Rating</span>
+        <div class="review-rating" role="img" aria-label="Rating: 5 out of 5 stars">
             <span class="rating-stars">★★★★★</span>
             <span class="rating-score">5 / 5</span>
         </div>
-        <div class="rt-panel-reserve" id="rt-panel-reserve"></div>
         <img fetchpriority="high" src="../Images/Game/Review/ghost-of-tsushima review.webp" alt="Ghost of Tsushima review image" width="893" height="619"/>
         <p class="top_quote">
             "A samurai who wears a mask to hide his shame is no samurai at all."
@@ -88,12 +82,15 @@
 
     <div id="rt-related-mount"></div>
 
-    <script src="../JS/games-data.js"></script><script src="../JS/review-components.js"></script>
-    <script src="../JS/reviews-data.js"></script><script src="../JS/comics-data.js"></script><script src="../JS/articles-data.js"></script><script defer src="../JS/nav.js"></script>
-<script defer src="../JS/analytics.js"></script>
 </main>
 
     <div id="rt-footer-mount"></div>
-    <script defer src="../JS/newsletter.js"></script>
+    <script defer src="../JS/shared.js"></script>
+    <script defer src="../JS/reviews-data.js"></script>
+    <script defer src="../JS/comics-data.js"></script>
+    <script defer src="../JS/games-data.js"></script>
+    <script defer src="../JS/review-components.js"></script>
+    <script defer src="../JS/nav.js"></script>
+    <script defer src="../JS/analytics.js"></script>
 </body>
 </html>

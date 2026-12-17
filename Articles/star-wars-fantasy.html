@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script>if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
-    <script src="../JS/img-fallback.js"></script>
-    <link rel="icon" type="image/png" href="../favicon.png">
-    <link rel="apple-touch-icon" href="../favicon.png">
+    <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark")})()</script>
+    <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="manifest" href="../manifest.json">
+    <link rel="alternate" type="application/rss+xml" title="Reel Talk" href="../feed.xml">
+    <meta name="theme-color" content="#CF9FFF">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A Long Time Ago Was Not a Setting: Why Star Wars Works as Fantasy - Reel Talk</title>
     <meta name="description" content="Star Wars uses science fiction aesthetics but functions as fantasy. The moment the franchise forgot this, it started to lose what made it matter.">
     <link rel="stylesheet" href="../CSS/style.css">
     <link rel="stylesheet" href="../CSS/components.css">
-    <link rel="stylesheet" href="../CSS/articles.css">
     <link rel="stylesheet" href="../CSS/article_details.css">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Reel Talk">
@@ -21,37 +21,32 @@
     <meta property="og:url" content="https://reeltalkhub.com/Articles/star-wars-fantasy.html">
     <meta property="og:image" content="https://reeltalkhub.com/Images/Article/Main/star-wars.webp">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="A Long Time Ago Was Not a Setting: Why Star Wars Works as Fantasy - Reel Talk">
-    <meta name="twitter:description" content="Star Wars uses science fiction aesthetics but functions as fantasy. The moment the franchise forgot this, it started to lose what made it matter.">
-    <meta name="twitter:image" content="https://reeltalkhub.com/Images/Article/Main/star-wars.webp">
     <link rel="canonical" href="https://reeltalkhub.com/Articles/star-wars-fantasy.html">
 </head>
 <body>
-    <header>
-        <div class="Header_Image">
-            <img src="../Images/Main/Reel Talk Logo Clear.webp" alt="Reel Talk Logo" width="100" height="100"/>
-        </div>
-        <div class="Header_Title">
-            <p class="Header_Title_text">
-                All Things Screen & Play
-            </p>
-        </div>
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <img src="../Images/Main/Reel Talk Logo Clear.webp" alt="" width="52" height="52">
+            <span class="brand-text"><span class="brand-name">Reel Talk</span><span class="brand-tag">All Things Screen &amp; Play</span></span>
+        </a>
+        <nav class="subheader" aria-label="Main">
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../reviews.html">Movies</a>
+                <a href="../games.html">Games</a>
+                <a href="../comics.html">Comics</a>
+                <a href="../articles.html">Articles</a>
+            </div>
+        </nav>
     </header>
-    <nav class="subheader">
-        <a href="../index.html">Home</a>
-        <a href="../reviews.html">Movie Reviews</a>
-        <a href="../games.html">Game Reviews</a>
-        <a href="../comics.html">Comic Reviews</a>
-        <a href="../articles.html">Articles</a>
-        <a href="../collections.html">Collections</a>
-    </nav>
 
     <main>
     <article class="article">
         <h1>
             A Long Time Ago Was Not a Setting: Why Star Wars Works as Fantasy
         </h1>
-        <img loading="lazy" src="../Images/Article/Main/star-wars.webp" alt="Star Wars article image" width="893" height="auto" decoding="async"/>
+        <p class="byline">Commentary ‧ May 29, 2026 ‧ 5 min read</p>
+        <img fetchpriority="high" src="../Images/Article/Main/star-wars.webp" alt="" width="1100" height="517">
         <p class="article-paragraph">
             The opening crawl of <em>A New Hope</em> begins with "A long time ago in a galaxy far, far away." Not in the future, not in space as we currently understand it, but long ago. George Lucas was not making a film about where humanity is going. He was making a myth, and the spaceships and laser swords are set dressing for the oldest structure in storytelling: a farm boy from nowhere discovers he has a destiny, finds a mentor, loses him, faces an ancient evil, and chooses what kind of person he wants to be. This is not science fiction. It is fantasy, and the distinction matters more than most discussions of the franchise are willing to acknowledge.
         </p>
@@ -74,12 +69,14 @@
             The original trilogy works because it trusts its mythology without explaining it. We do not need to know the history of the Jedi Order to feel the weight of Obi-Wan's sacrifice. The galaxy is treated as a place that has been ancient for a long time, full of ruins and history we will never fully know, and that incompleteness is part of the texture. Fantasy does not require comprehensive world-building. It requires a coherent set of stakes and a hero whose choices reveal character. The original trilogy has both, and it has held up for nearly fifty years because the story it is telling is not really about a galaxy far away. It is about the same things every myth has always been about: where you come from, what you choose, and whether that is enough.
         </p>
     </article>
-<script src="../JS/reviews-data.js"></script><script src="../JS/comics-data.js"></script><script src="../JS/games-data.js"></script><script src="../JS/articles-data.js"></script><script defer src="../JS/nav.js"></script>
 
-<script defer src="../JS/analytics.js"></script>
 </main>
 
     <div id="rt-footer-mount"></div>
-    <script defer src="../JS/newsletter.js"></script>
+    <script defer src="../JS/shared.js"></script>
+    <script defer src="../JS/articles-data.js"></script>
+    <script defer src="../JS/article-components.js"></script>
+    <script defer src="../JS/nav.js"></script>
+    <script defer src="../JS/analytics.js"></script>
 </body>
 </html>
