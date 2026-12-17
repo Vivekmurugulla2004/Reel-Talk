@@ -8,6 +8,7 @@
  *   - lets a film into the homepage banner once its header image exists
  *   - sets the picture shown when a page is shared (the Reel Talk card until the real one exists)
  *   - tells the browser to fetch the first banner image early
+ *   - rewrites app/content.json, which the iPhone app reads
  *   - lists anything missing or broken
  */
 const fs = require('fs');
@@ -63,7 +64,9 @@ const entries = [
     ['games.html', latest(games), '0.9'],
     ['comics.html', latest(comics), '0.9'],
     ['articles.html', latest(articles), '0.9'],
-    ['about.html', null, '0.5']
+    ['about.html', null, '0.5'],
+    ['support.html', null, '0.3'],
+    ['privacy.html', null, '0.3']
 ].concat(everything.concat(articles).sort(newestFirst).map(function (p) { return [p.url, p.date, '0.8']; }));
 save('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     entries.map(function (e) {
@@ -120,6 +123,25 @@ reviews.forEach(function (r) {
     if (shown !== r.genre) problems.push(r.url + ' shows the genre "' + shown + '" but its data says "' + r.genre + '"');
 });
 const checked = load('streaming-data.js', 'streamingChecked');
+
+/* ---------- Content for the app ---------- */
+const omdb = new Function('document', read('JS/omdb.js') + '; return { platforms: PLATFORMS, omdbKey: OMDB_API_KEY }')({ addEventListener: function () {} });
+Object.keys(films).forEach(function (slug) {
+    Object.keys(films[slug].on).forEach(function (key) {
+        if (!omdb.platforms[key]) problems.push('JS/streaming-data.js lists the unknown service "' + key + '" for ' + slug);
+    });
+});
+const missingPage = everything.concat(articles).some(function (p) { return !fs.existsSync(p.url); });
+if (!missingPage) {
+    const before = problems.length;
+    const content = require('./app-content.js')({
+        reviews: reviews, games: games, comics: comics, articles: articles,
+        streaming: films, streamingChecked: checked, platforms: omdb.platforms, omdbKey: omdb.omdbKey
+    }, problems);
+    fs.mkdirSync('app', { recursive: true });
+    if (problems.length === before) save('app/content.json', content);
+}
+
 const age = Math.floor((Date.now() - new Date(checked)) / 86400000);
 
 console.log('\n' + everything.length + ' reviews, ' + articles.length + ' articles, ' + pages.length + ' pages.');

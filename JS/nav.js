@@ -247,6 +247,8 @@
                     '<li><a href="https://boxd.it/4HvP3">Letterboxd</a></li>' +
                     '<li><a href="https://www.instagram.com/reeltalk_hub">Instagram</a></li>' +
                     '<li><a href="' + root + 'feed.xml">RSS</a></li>' +
+                    '<li><a href="' + root + 'support.html">Support</a></li>' +
+                    '<li><a href="' + root + 'privacy.html">Privacy</a></li>' +
                 '</ul>' +
             '</div></footer>';
     }

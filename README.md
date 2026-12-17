@@ -19,7 +19,17 @@ Copy a page in `Articles/`, add it to `JS/articles-data.js`, then run `node tool
 
 ## What the build script does
 
-It updates `sitemap.xml`, `feed.xml`, share images and the homepage banner, then lists missing images, broken links, and pages whose rating, date or genre does not match the data. It is safe to run at any time.
+It updates `sitemap.xml`, `feed.xml`, share images, the homepage banner and `app/content.json`, then lists missing images, broken links, and pages whose rating, date or genre does not match the data. It is safe to run at any time.
+
+## The iPhone app
+
+The app reads `app/content.json`, which holds every review and article. The build script writes it, so publishing is the same for both: run the script, then commit and push everything it changed. The app picks it up the next time it is opened, up to about ten minutes after the site updates.
+
+If the script finds a problem, it leaves `app/content.json` as it was. Fix the problem and run it again.
+
+Keep the layout of review and article pages the same as the existing ones, because the script reads the text from them. Renaming a page makes the app treat it as a new review, so anyone who saved it loses the bookmark.
+
+`privacy.html` and `support.html` are required by the App Store. Do not remove or rename them.
 
 ## See it on your computer
 
@@ -36,3 +46,4 @@ Run `python3 -m http.server` in this folder and open http://localhost:8000.
 | Homepage sections | `JS/home-render.js`, `JS/reviews.js` (banner) |
 | IMDb details | `JS/omdb.js` |
 | Where to Watch | `JS/streaming-data.js` |
+| Content for the app | `tools/app-content.js` writes `app/content.json` |

@@ -397,6 +397,11 @@ body {
     margin-bottom: 48px;
 }
 
+.about-section p a,
+.about-section li a {
+    color: var(--rt-accent);
+}
+
 .about-links-row {
     display: flex;
     flex-wrap: wrap;
