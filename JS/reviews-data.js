@@ -2,7 +2,7 @@ const allReviews = [
   {
     "slug": "500dos",
     "title": "500 Days of Summer (2009)",
-    "desc": "A refreshingly honest look at love that refuses to follow the usual romantic playbook.",
+    "desc": "A breakup movie where both people are wrong and only one of them is telling the story. If you have this below five stars, we need to talk.",
     "poster": "Images/Review/Poster/500dos poster.webp",
     "reviewImage": "Images/Review/Review/500 dos review.webp",
     "url": "Reviews/500dos.html",
@@ -22,7 +22,7 @@ const allReviews = [
   {
     "slug": "across-the-spider-verse",
     "title": "Spider-Man: Across the Spider-Verse (2023)",
-    "desc": "Across the Spider-Verse is bigger, stranger, and more ambitious than the first, and it is the one superhero multiverse film with something to say.",
+    "desc": "Across the Spider-Verse is the only good multiverse superhero movie, because it uses the idea to ask Miles Morales a question that hurts.",
     "poster": "Images/Review/Poster/across-the-spider-verse.jpg",
     "reviewImage": "Images/Review/Review/across-the-spider-verse.jpg",
     "url": "Reviews/across-the-spider-verse.html",
@@ -63,7 +63,7 @@ const allReviews = [
   {
     "slug": "baahubali",
     "title": "Baahubali: The Beginning (2015)",
-    "desc": "Epic in scale, uneven on the ground. But when it commits, nothing else in Indian cinema matches it.",
+    "desc": "Baahubali is a huge, sincere myth with a villain worth hating and a battle that won't quit. I was all in until it got weird about women.",
     "poster": "Images/Review/Poster/baahubali poster.webp",
     "reviewImage": "Images/Review/Review/baahubali review image.webp",
     "url": "Reviews/baahubali.html",
@@ -82,7 +82,7 @@ const allReviews = [
   {
     "slug": "brand-new-day",
     "title": "Spider-Man: Brand New Day (2026)",
-    "desc": "The MCU Spider-Man film that finally stops being afraid of its own continuity.",
+    "desc": "Brand New Day lets Peter Parker live with everything he's lost and trusts that to be the story. I just wish I liked the villain.",
     "poster": "Images/Review/Poster/brand-new-day.jpg",
     "reviewImage": "Images/Review/Review/brand-new-day.jpg",
     "url": "Reviews/brand-new-day.html",
@@ -149,7 +149,7 @@ const allReviews = [
   {
     "slug": "casablanca",
     "title": "Casablanca (1942)",
-    "desc": "Eighty years have not touched it.",
+    "desc": "Rick Blaine says he sticks his neck out for nobody. Everyone in his bar knows he's lying, and it's still wonderful to watch him find out.",
     "poster": "Images/Review/Poster/casablanca poster.webp",
     "reviewImage": "Images/Review/Review/casablanca review image.webp",
     "url": "Reviews/casablanca.html",
@@ -168,7 +168,7 @@ const allReviews = [
   {
     "slug": "creed-iii",
     "title": "Creed III (2023)",
-    "desc": "Michael B. Jordan directs himself, steps out of Rocky's shadow, and turns a boxing movie into an anime. It's glorious.",
+    "desc": "Michael B. Jordan directs himself, lets his love of anime loose, and turns a boxing movie into a fight between two men who should have talked years ago.",
     "poster": "Images/Review/Poster/creed-iii.jpg",
     "reviewImage": "Images/Review/Review/creed-iii.jpg",
     "url": "Reviews/creed-iii.html",
@@ -188,7 +188,7 @@ const allReviews = [
   {
     "slug": "dark-knight",
     "title": "The Dark Knight (2008)",
-    "desc": "A near-perfect crime thriller that changed what superhero films were allowed to be, for better and for worse.",
+    "desc": "A crime thriller built around one of the best villains ever put on film, with the nerve to let its hero lose. I can list its problems. They don't matter.",
     "poster": "Images/Review/Poster/dark knight poster.webp",
     "reviewImage": "Images/Review/Review/dark knight review image.webp",
     "url": "Reviews/dark-knight.html",
@@ -213,7 +213,7 @@ const allReviews = [
   {
     "slug": "dark-of-the-moon",
     "title": "Transformers: Dark of the Moon (2011)",
-    "desc": "Dark of the Moon turns your brain to sludge for two and a half hours. Some of you call it the good one. I'm worried about you.",
+    "desc": "Dark of the Moon turns your brain to sludge for two and a half hours, then asks you to clap for an execution.",
     "poster": "Images/Review/Poster/dark-of-the-moon.jpg",
     "reviewImage": "Images/Review/Review/dark-of-the-moon.jpg",
     "url": "Reviews/dark-of-the-moon.html",
@@ -315,7 +315,7 @@ const allReviews = [
   {
     "slug": "far-from-home",
     "title": "Spider-Man: Far From Home (2019)",
-    "desc": "Peter Parker running from responsibility instead of growing into it, immediately undoing what Homecoming earned.",
+    "desc": "Far From Home sends Peter Parker to Europe and then spends the whole trip talking about somebody else.",
     "poster": "Images/Review/Poster/far-from-home.jpg",
     "reviewImage": "Images/Review/Review/far-from-home.jpg",
     "url": "Reviews/far-from-home.html",
@@ -339,7 +339,7 @@ const allReviews = [
   {
     "slug": "fight-club",
     "title": "Fight Club (1999)",
-    "desc": "A diagnosis, not a celebration. One of the most precisely constructed films of the nineties.",
+    "desc": "The best movie I didn't understand the first time. It lets you nod along with Tyler Durden, then shows you what you were nodding at.",
     "poster": "Images/Review/Poster/fight club poster.webp",
     "reviewImage": "Images/Review/Review/fight club review image.webp",
     "url": "Reviews/fight-club.html",
@@ -358,7 +358,7 @@ const allReviews = [
   {
     "slug": "godzilla",
     "title": "Godzilla (1954)",
-    "desc": "Could have been pulp. Instead it is a film about fear, responsibility, and things you cannot un-create.",
+    "desc": "There's a lot less Godzilla in Godzilla than you'd expect. The human story is so good that I never missed him.",
     "poster": "Images/Review/Poster/godzilla poster.webp",
     "reviewImage": "Images/Review/Review/godzilla review image.webp",
     "url": "Reviews/godzilla.html",
@@ -377,7 +377,7 @@ const allReviews = [
   {
     "slug": "homecoming",
     "title": "Spider-Man: Homecoming (2017)",
-    "desc": "A natural extension of the MCU that finally lets Peter Parker be a kid, even if it can't resist pulling him back into the machine.",
+    "desc": "Homecoming lets Peter Parker be fifteen, and it's a blast for it. I just wish it cared about Peter as much as it cares about the suit.",
     "poster": "Images/Review/Poster/homecoming.jpg",
     "reviewImage": "Images/Review/Review/homecoming.jpg",
     "url": "Reviews/homecoming.html",
@@ -401,7 +401,7 @@ const allReviews = [
   {
     "slug": "iron-man",
     "title": "Iron Man (2008)",
-    "desc": "The billionaire-weapons-dealer origin story that started it all, and still knows exactly what it is.",
+    "desc": "Iron Man gives you a terrible man, makes him look at what he's done, and lets him build something out of it. It still has teeth.",
     "poster": "Images/Review/Poster/iron-man.jpg",
     "reviewImage": "Images/Review/Review/iron-man.jpg",
     "url": "Reviews/iron-man.html",
@@ -422,7 +422,7 @@ const allReviews = [
   {
     "slug": "kalki",
     "title": "Kalki 2898 AD (2024)",
-    "desc": "An ambitious sci-fi epic that blends Hindu mythology with a sprawling dystopian future.",
+    "desc": "A sci-fi epic built on the Mahabharata that I shouldn't like as much as I do. The ambition is real. So are the jokes, unfortunately.",
     "poster": "Images/Review/Poster/kalki poster.webp",
     "reviewImage": "Images/Review/Review/kalki review image.webp",
     "url": "Reviews/kalki.html",
@@ -468,7 +468,7 @@ const allReviews = [
   {
     "slug": "no-way-home",
     "title": "Spider-Man: No Way Home (2021)",
-    "desc": "A course correction dressed up as a multiverse event: stronger than its reputation, weaker than the hype.",
+    "desc": "Peter Parker finally gets a backbone in No Way Home. I just wish the movie trusted him to carry it by himself.",
     "poster": "Images/Review/Poster/no-way-home.jpg",
     "reviewImage": "Images/Review/Review/no-way-home.jpg",
     "url": "Reviews/no-way-home.html",
@@ -492,7 +492,7 @@ const allReviews = [
   {
     "slug": "parasite",
     "title": "Parasite (2019)",
-    "desc": "The most precisely constructed film of the last decade. A comedy, thriller, critique, and tragedy all at once.",
+    "desc": "Nobody in Parasite is a bad person, which is what makes it so hard to shake. It's a comedy until the doorbell rings.",
     "poster": "Images/Review/Poster/parasite poster.webp",
     "reviewImage": "Images/Review/Review/parasite review image.webp",
     "url": "Reviews/parasite.html",
@@ -572,7 +572,7 @@ const allReviews = [
   {
     "slug": "rogue-one",
     "title": "Rogue One: A Star Wars Story (2016)",
-    "desc": "People talk about Rogue One like it's the best Star Wars since 1980. I find it dull, and everything it wants to do, Andor does better.",
+    "desc": "Rogue One has a great last half hour and nobody in it. I had an even worse time than I remembered.",
     "poster": "Images/Review/Poster/rogue-one.jpg",
     "reviewImage": "Images/Review/Review/rogue-one.jpg",
     "url": "Reviews/rogue-one.html",
@@ -592,7 +592,7 @@ const allReviews = [
   {
     "slug": "sm2",
     "title": "Spider-Man 2 (2004)",
-    "desc": "A modern blueprint for superhero storytelling that balances spectacle with genuine heart.",
+    "desc": "Spider-Man 2 follows Peter Parker as he's late for work, behind on rent, and losing everyone he loves. It's a superhero movie about being exhausted.",
     "poster": "Images/Review/Poster/sm2 poster.webp",
     "reviewImage": "Images/Review/Review/sm2 review .webp",
     "url": "Reviews/sm2.html",
@@ -616,7 +616,7 @@ const allReviews = [
   {
     "slug": "sm3",
     "title": "Spider-Man 3 (2007)",
-    "desc": "Peter Parker faces his darkest chapter as multiple villains and personal demons collide.",
+    "desc": "Spider-Man 3 has a great story about a man made of sand, and about four other movies sitting on top of it.",
     "poster": "Images/Review/Poster/sm3 poster.webp",
     "reviewImage": "Images/Review/Review/sm3 review .webp",
     "url": "Reviews/sm3.html",
@@ -639,7 +639,7 @@ const allReviews = [
   {
     "slug": "spider-man",
     "title": "Spider-Man (2002)",
-    "desc": "Sam Raimi's origin story set the template for modern superhero cinema.",
+    "desc": "Spider-Man is my favorite movie of all time. It knows the mask only matters because of the kid underneath it.",
     "poster": "Images/Review/Poster/spider-man poster.webp",
     "reviewImage": "Images/Review/Review/spider-man review image.webp",
     "url": "Reviews/spider-man.html",
@@ -662,7 +662,7 @@ const allReviews = [
   {
     "slug": "spider-verse",
     "title": "Spider-Man: Into the Spider-Verse (2018)",
-    "desc": "Into the Spider-Verse is the perfect cure for anyone tired of the same old Spidey origin, and the best possible introduction to Miles Morales.",
+    "desc": "Into the Spider-Verse is the perfect cure for anyone tired of the same old Spidey story, and the best possible introduction to Miles Morales.",
     "poster": "Images/Review/Poster/spider-verse.jpg",
     "reviewImage": "Images/Review/Review/spider-verse.jpg",
     "url": "Reviews/spider-verse.html",
@@ -683,7 +683,7 @@ const allReviews = [
   {
     "slug": "spirited-away",
     "title": "Spirited Away (2001)",
-    "desc": "Some films are made for children. This one is made for anyone who was ever a child.",
+    "desc": "A ten-year-old gets a job in a bathhouse for spirits. Some films are made for children. This one's made for anyone who used to be one.",
     "poster": "Images/Review/Poster/spirited away poster.webp",
     "reviewImage": "Images/Review/Review/spirited away review image.webp",
     "url": "Reviews/spirited-away.html",
@@ -723,7 +723,7 @@ const allReviews = [
   {
     "slug": "supergirl",
     "title": "Supergirl (2026)",
-    "desc": "Milly Alcock is a terrific Kara Zor-El. Supergirl gives her a rushed plot, a bland villain, and a Lobo nobody needed.",
+    "desc": "Milly Alcock is a great Kara Zor-El. Supergirl gives her a rushed plot, a bland villain, and a Lobo nobody needed.",
     "poster": "Images/Review/Poster/supergirl.jpg",
     "reviewImage": "Images/Review/Review/supergirl.jpg",
     "url": "Reviews/supergirl.html",
@@ -786,7 +786,7 @@ const allReviews = [
   {
     "slug": "superman-returns",
     "title": "Superman Returns (2006)",
-    "desc": "A corpse dressed up and lit like a saint. The most joyless take on Superman ever put to film.",
+    "desc": "The most joyless take on Superman ever put to film. He isn't a man here. He's a statue that stares through your window.",
     "poster": "Images/Review/Poster/superman-returns.jpg",
     "reviewImage": "Images/Review/Review/superman-returns.jpg",
     "url": "Reviews/superman-returns.html",
@@ -810,7 +810,7 @@ const allReviews = [
   {
     "slug": "sw3",
     "title": "Star Wars: Episode III - Revenge of the Sith (2005)",
-    "desc": "Revenge of the Sith wants to be the tragedy of Anakin Skywalker. I spent the whole thing wishing it was about Obi-Wan.",
+    "desc": "Revenge of the Sith is the tragedy of Anakin Skywalker, and I spent the whole thing wishing it was about Obi-Wan.",
     "poster": "Images/Review/Poster/sw3 poster.webp",
     "reviewImage": "Images/Review/Review/sw3 review image.avif",
     "url": "Reviews/sw3.html",
@@ -833,7 +833,7 @@ const allReviews = [
   {
     "slug": "tasm",
     "title": "The Amazing Spider-Man (2012)",
-    "desc": "Andrew Garfield takes on the iconic role in this grounded reboot of the Spider-Man story.",
+    "desc": "Andrew Garfield and Emma Stone are so good together that I can almost forgive the movie for being obsessed with Peter's dad.",
     "poster": "Images/Review/Poster/tasm poster.webp",
     "reviewImage": "Images/Review/Review/tasm review.webp",
     "url": "Reviews/tasm.html",
@@ -856,7 +856,7 @@ const allReviews = [
   {
     "slug": "tasm2",
     "title": "The Amazing Spider-Man 2 (2014)",
-    "desc": "A film so busy building a cinematic universe it forgets to finish telling its own story.",
+    "desc": "Andrew Garfield is great. Emma Stone is great. They're trapped in a movie that keeps wandering off to advertise something else.",
     "poster": "Images/Review/Poster/tasm2.jpg",
     "reviewImage": "Images/Review/Review/tasm2.jpg",
     "url": "Reviews/tasm2.html",
@@ -880,7 +880,7 @@ const allReviews = [
   {
     "slug": "the-avengers",
     "title": "The Avengers (2012)",
-    "desc": "Six heroes, one team, and a finale that still earns its reputation even when the rest looks like a CW show.",
+    "desc": "Six heroes, one team, and a final battle that still lives up to its reputation, even when the rest looks like a CW show.",
     "poster": "Images/Review/Poster/the-avengers.jpg",
     "reviewImage": "Images/Review/Review/the-avengers.jpg",
     "url": "Reviews/the-avengers.html",
@@ -900,7 +900,7 @@ const allReviews = [
   {
     "slug": "the-force-awakens",
     "title": "Star Wars: The Force Awakens (2015)",
-    "desc": "The Force Awakens is a remix of the greatest movie ever made. You can call that lazy. I call it a decent Friday night.",
+    "desc": "The Force Awakens copies the greatest movie ever made. You can call that lazy. I call it a decent Friday night.",
     "poster": "Images/Review/Poster/the-force-awakens.jpg",
     "reviewImage": "Images/Review/Review/the-force-awakens.jpg",
     "url": "Reviews/the-force-awakens.html",
@@ -920,7 +920,7 @@ const allReviews = [
   {
     "slug": "the-last-jedi",
     "title": "Star Wars: The Last Jedi (2017)",
-    "desc": "Everything with Rey, Kylo, and Luke in The Last Jedi is fantastic. Everything with Finn and Rose is a field trip. The hate was never deserved.",
+    "desc": "Everything with Rey, Kylo, and Luke in The Last Jedi is fantastic. Everything with Finn and Rose is a field trip.",
     "poster": "Images/Review/Poster/the-last-jedi.jpg",
     "reviewImage": "Images/Review/Review/the-last-jedi.jpg",
     "url": "Reviews/the-last-jedi.html",
@@ -961,7 +961,7 @@ const allReviews = [
   {
     "slug": "thor-love-and-thunder",
     "title": "Thor: Love and Thunder (2022)",
-    "desc": "After Ragnarok, I believed in Taika Waititi. Thor: Love and Thunder made me feel silly about it.",
+    "desc": "Thor: Love and Thunder has a dying woman, a grieving father, and Christian Bale, and it can't stop telling jokes long enough to look at them.",
     "poster": "Images/Review/Poster/thor-love-and-thunder.jpg",
     "reviewImage": "Images/Review/Review/thor-love-and-thunder.jpg",
     "url": "Reviews/thor-love-and-thunder.html",
@@ -982,7 +982,7 @@ const allReviews = [
   {
     "slug": "transformers",
     "title": "Transformers (2007)",
-    "desc": "Michael Bay understands scale, action, and practical effects. He does not understand people, and Transformers keeps making you spend time with them.",
+    "desc": "Michael Bay understands scale, action, and practical effects. He does not understand people, and he's got a lot of them in here.",
     "poster": "Images/Review/Poster/Transformers (2007).webp",
     "reviewImage": "Images/Review/Review/transformers review image.webp",
     "url": "Reviews/transformers.html",
@@ -1005,7 +1005,7 @@ const allReviews = [
   {
     "slug": "transformers-one",
     "title": "Transformers One (2024)",
-    "desc": "The first half of Transformers One is a bit bland. By the end, everyone in the room had gone quiet. It's the one great Transformers movie.",
+    "desc": "The first half of Transformers One is a bit bland. By the end, everyone in the room was quiet. Thank god for this film.",
     "poster": "Images/Review/Poster/transformers-one.jpg",
     "reviewImage": "Images/Review/Review/transformers-one.jpg",
     "url": "Reviews/transformers-one.html",
