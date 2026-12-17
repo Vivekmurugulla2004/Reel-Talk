@@ -1,4 +1,69 @@
-document.addEventListener('DOMContentLoaded',()=>{const grid=document.querySelector('.Article_Card')||document.querySelector('.Review_Card');if(!grid)return;let bar=document.querySelector('.sort-bar');if(!bar){bar=document.createElement('div');bar.className='sort-bar';bar.innerHTML=`<label for="sortOrder">Sort:</label><select id="sortOrder"><option value="az">A \u2192 Z</option><option value="za">Z \u2192 A</option></select>`;grid.parentNode.insertBefore(bar,grid);}
-function sortKey(card){const links=card.querySelectorAll('a');const titleLink=links[links.length-1];const raw=titleLink?titleLink.textContent:'';return raw.replace(/\s*\(\d{4}\)\s*$/,'').trim().toLowerCase().replace(/^(the|a|an)\s+/i,'');}
-function sortCards(order){const cards=Array.from(grid.children).filter(c=>c.style.display!=='none');const hidden=Array.from(grid.children).filter(c=>c.style.display==='none');cards.sort((a,b)=>{const ta=sortKey(a);const tb=sortKey(b);return order==='az'?ta.localeCompare(tb):tb.localeCompare(ta);});grid.append(...cards,...hidden);}
-document.getElementById('sortOrder').addEventListener('change',e=>{sortCards(e.target.value);});sortCards('az');const filterBtns=document.querySelectorAll('.filter-btn');if(!filterBtns.length)return;const classMap={playstation:'sony',xbox:'xbox',nintendo:'nintendo',dc:'dc',marvel:'marvel'};filterBtns.forEach(btn=>{btn.addEventListener('click',()=>{filterBtns.forEach(b=>b.classList.remove('active'));btn.classList.add('active');const filter=btn.dataset.filter;Array.from(grid.children).forEach(card=>{if(filter==='all'){card.style.display='';}else if(filter==='other'){card.style.display=(!card.classList.contains('dc')&&!card.classList.contains('marvel'))?'':'none';}else{const cls=classMap[filter]||filter;card.style.display=card.classList.contains(cls)?'':'none';}});sortCards(document.getElementById('sortOrder').value);});});});
+/* Sorting and category filters for the review listing pages. */
+(function () {
+    const grid = document.getElementById('review-grid');
+    const select = document.getElementById('sortOrder');
+    const counter = document.getElementById('feed-count');
+    const tabs = document.querySelector('.filter-tabs');
+    const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+    const cards = Array.from(grid.children);
+
+    /* Filter button value -> class on the card, where the two differ. */
+    const FILTER_CLASS = { playstation: 'sony' };
+
+    function title(card) {
+        return card.lastElementChild.textContent
+            .replace(/\s*\(\d{4}\)\s*$/, '').trim().toLowerCase().replace(/^(the|a|an)\s+/, '');
+    }
+    function year(card) { return (card.lastElementChild.textContent.match(/\((\d{4})\)\s*$/) || [])[1] || ''; }
+    function byTitle(a, b) { return title(a).localeCompare(title(b)); }
+    const COMPARE = {
+        az: byTitle,
+        za: function (a, b) { return byTitle(b, a); },
+        newest: function (a, b) { return b.dataset.date.localeCompare(a.dataset.date) || byTitle(a, b); },
+        rating: function (a, b) { return b.dataset.rating - a.dataset.rating || byTitle(a, b); },
+        release: function (a, b) { return year(b).localeCompare(year(a)) || byTitle(a, b); }
+    };
+    function matches(card, filter) {
+        return filter === 'all' || card.classList.contains(FILTER_CLASS[filter] || filter);
+    }
+
+    /* Hide categories with nothing in them, and the whole row if it would not narrow anything. */
+    const useful = buttons.filter(function (btn) {
+        const count = cards.filter(function (card) { return matches(card, btn.dataset.filter); }).length;
+        btn.hidden = count === 0;
+        return count > 0 && count < cards.length;
+    });
+    if (tabs && !useful.length) tabs.hidden = true;
+
+    let filter = 'all';
+    function apply() {
+        grid.append.apply(grid, cards.slice().sort(COMPARE[select.value]));
+        let shown = 0;
+        cards.forEach(function (card) {
+            card.hidden = !matches(card, filter);
+            if (!card.hidden) shown++;
+        });
+        buttons.forEach(function (b) {
+            b.classList.toggle('active', b.dataset.filter === filter);
+            b.setAttribute('aria-pressed', b.dataset.filter === filter);
+        });
+        counter.textContent = shown + (shown === 1 ? ' review' : ' reviews');
+    }
+
+    /* The choice lives in the address, so Back and shared links keep it. */
+    function remember() {
+        const q = new URLSearchParams();
+        if (select.value !== 'az') q.set('sort', select.value);
+        if (filter !== 'all') q.set('filter', filter);
+        history.replaceState(null, '', location.pathname + (q.size ? '?' + q : ''));
+    }
+    const q = new URLSearchParams(location.search);
+    select.value = COMPARE[q.get('sort')] ? q.get('sort') : 'az';
+    if (useful.some(function (b) { return b.dataset.filter === q.get('filter'); })) filter = q.get('filter');
+    apply();
+
+    select.addEventListener('change', function () { apply(); remember(); });
+    buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () { filter = btn.dataset.filter; apply(); remember(); });
+    });
+})();

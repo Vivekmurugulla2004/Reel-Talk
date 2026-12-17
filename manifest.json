@@ -1,5 +1,5 @@
 {
-    "name": "Reel Talk — Movie, Game & Comic Reviews",
+    "name": "Reel Talk: Movie, Game & Comic Reviews",
     "short_name": "Reel Talk",
     "description": "In-depth movie, game, and comic reviews focused on storytelling, themes, and what makes them work.",
     "start_url": "/index.html",
@@ -8,9 +8,22 @@
     "theme_color": "#CF9FFF",
     "icons": [
         {
-            "src": "/favicon.png",
-            "sizes": "256x256",
-            "type": "image/png"
+            "src": "/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
         }
     ]
 }

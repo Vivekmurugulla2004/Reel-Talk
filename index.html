@@ -2,25 +2,24 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script>if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="apple-touch-icon" href="favicon.png">
+    <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark")})()</script>
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
+    <link rel="alternate" type="application/rss+xml" title="Reel Talk" href="feed.xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reel Talk - Movie, Game & Comic Reviews</title>
     <meta name="description" content="Reel Talk features in-depth movie, game, and comic reviews focused on storytelling, themes, and what makes them work.">
     <link rel="stylesheet" href="CSS/style.css">
     <link rel="stylesheet" href="CSS/components.css">
+    <!-- first-banner-image --><link rel="preload" as="image" href="Images/Review/Review/transformers%20review%20image.webp" fetchpriority="high"><!-- /first-banner-image -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Reel Talk">
     <meta property="og:title" content="Reel Talk - Movie, Game & Comic Reviews">
     <meta property="og:description" content="Reel Talk features in-depth movie, game, and comic reviews focused on storytelling, themes, and what makes them work.">
     <meta property="og:url" content="https://reeltalkhub.com/">
-    <meta property="og:image" content="https://reeltalkhub.com/Images/Review/Review/tasm%20review.webp">
+    <meta property="og:image" content="https://reeltalkhub.com/Images/Main/share.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Reel Talk - Movie, Game & Comic Reviews">
-    <meta name="twitter:description" content="Reel Talk features in-depth movie, game, and comic reviews focused on storytelling, themes, and what makes them work.">
-    <meta name="twitter:image" content="https://reeltalkhub.com/Images/Review/Review/tasm%20review.webp">
     <link rel="canonical" href="https://reeltalkhub.com/">
     <meta name="google-site-verification" content="o8Sc1YRpH4Rb25KsknBRf5-EuxU5duXn2fipoRTWbp8">
     <script type="application/ld+json">
@@ -39,26 +38,25 @@
     <meta name="theme-color" content="#CF9FFF">
 </head>
 <body>
-    <header>
-        <div class="Header_Image">
-            <img src="Images/Main/Reel Talk Logo Clear.webp" alt="Reel Talk Logo" width="100" height="100" style="height:auto"/>
-        </div>
-        <div class="Header_Title">
-            <p class="Header_Title_text">All Things Screen & Play</p>
-        </div>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="Images/Main/Reel Talk Logo Clear.webp" alt="" width="52" height="52">
+            <span class="brand-text"><span class="brand-name">Reel Talk</span><span class="brand-tag">All Things Screen &amp; Play</span></span>
+        </a>
+        <nav class="subheader" aria-label="Main">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="reviews.html">Movies</a>
+                <a href="games.html">Games</a>
+                <a href="comics.html">Comics</a>
+                <a href="articles.html">Articles</a>
+            </div>
+        </nav>
     </header>
-    <nav class="subheader">
-        <a href="index.html">Home</a>
-        <a href="reviews.html">Movie Reviews</a>
-        <a href="games.html">Game Reviews</a>
-        <a href="comics.html">Comic Reviews</a>
-        <a href="articles.html">Articles</a>
-        <a href="collections.html">Collections</a>
-    </nav>
 
     <main>
         <h1 class="sr-only">Reel Talk - Movie, Game & Comic Reviews</h1>
-                        <section class="reviews-carousel-section">
+        <section class="reviews-carousel-section">
             <h2 class="sr-only">Recent Reviews</h2>
             <div class="carousel-hero-wrapper">
                 <div class="carousel-hero-track" id="carousel-track"></div>
@@ -66,110 +64,51 @@
                 <button class="carousel-hero-btn carousel-next" aria-label="Next">&#8250;</button>
             </div>
         </section>
-        <script src="JS/img-fallback.js"></script>
-        <script src="JS/reviews-data.js"></script>
-        <script src="JS/reviews.js"></script>
 
-                <section class="site-intro">
-            <p>In-depth reviews on movies, games, and comics. The focus is always on story, themes, and what makes them worth your time.</p>
-            <a href="about.html" class="about-btn">Learn more about this site →</a>
-        </section>
-
-                <section class="home-section">
-            <h2 class="section-heading">Start Here</h2>
-            <div class="start-here-grid">
-                <a href="reviews.html" class="start-here-card">
-                    <span class="start-here-icon">🎬</span>
-                    <span class="start-here-title">Movies</span>
-                    <span class="start-here-desc">Reviews covering blockbusters, cult classics, and everything in between.</span>
+        <section class="home-section home-intro">
+            <p>In-depth reviews of movies, games, and comics. The focus is always on story, themes, and what makes them worth your time. <a href="about.html">About the site</a></p>
+            <div class="browse-grid">
+                <a href="reviews.html" class="browse-tile">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></svg>
+                    <span><span class="browse-title">Movies</span><span class="browse-count" data-count="movies">&nbsp;</span></span>
                 </a>
-                <a href="games.html" class="start-here-card">
-                    <span class="start-here-icon">🎮</span>
-                    <span class="start-here-title">Games</span>
-                    <span class="start-here-desc">Game reviews focused on narrative, design, and overall experience.</span>
+                <a href="games.html" class="browse-tile">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4M15.5 13.800h.01M18 11.300h.01"/></svg>
+                    <span><span class="browse-title">Games</span><span class="browse-count" data-count="games">&nbsp;</span></span>
                 </a>
-                <a href="comics.html" class="start-here-card">
-                    <span class="start-here-icon">📖</span>
-                    <span class="start-here-title">Comics</span>
-                    <span class="start-here-desc">Exploring different eras, styles, and the creators behind them.</span>
+                <a href="comics.html" class="browse-tile">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.5v13.5c4 0 7 .5 9 2 2-1.5 5-2 9-2V4.5c-4 0-7 .5-9 2zM12 6.5V20"/></svg>
+                    <span><span class="browse-title">Comics</span><span class="browse-count" data-count="comics">&nbsp;</span></span>
                 </a>
-                <a href="articles.html" class="start-here-card">
-                    <span class="start-here-icon">✍️</span>
-                    <span class="start-here-title">Commentary</span>
-                    <span class="start-here-desc">Essays and editorials on storytelling, pop culture, and film.</span>
+                <a href="articles.html" class="browse-tile">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1zM13.5 7.5l3 3"/></svg>
+                    <span><span class="browse-title">Articles</span><span class="browse-count" data-count="articles">&nbsp;</span></span>
                 </a>
             </div>
         </section>
 
-                <div id="rt-home-dynamic"></div>
+        <div id="rt-home-dynamic"></div>
 
-                <section class="home-section">
+        <section class="home-section">
             <h2 class="section-heading">Latest Articles</h2>
             <div class="popular-posts-grid" id="recent-posts-grid"></div>
             <div class="section-cta">
                 <a href="articles.html" class="cta-link">See all articles →</a>
             </div>
         </section>
-
-                <section class="home-section streaming-section">
-            <h2 class="section-heading">Start Streaming</h2>
-            <p class="section-subtext">New to streaming or looking to sign up? Some links support Reel Talk at no extra cost to you.</p>
-            <div class="streaming-grid">
-                <a href="https://www.netflix.com/signup" target="_blank" rel="noopener" class="streaming-card netflix">
-                    <img src="Images/Steaming Logos/netflix.webp" alt="Netflix" loading="lazy" width="134" height="36" style="max-width:120px;width:100%;object-fit:contain" decoding="async">
-                    <span class="service-cta">Sign Up →</span>
-                </a>
-                <a href="https://www.amazon.com/amazonprime" target="_blank" rel="noopener" class="streaming-card prime">
-                    <img src="Images/Steaming Logos/prime video.webp" alt="Prime Video" loading="lazy" width="117" height="36" style="max-width:120px;width:100%;object-fit:contain" decoding="async">
-                    <span class="service-cta">Try Prime Free →</span>
-                </a>
-                <a href="https://www.disneyplus.com/welcome" target="_blank" rel="noopener" class="streaming-card disney">
-                    <img src="Images/Steaming Logos/disney plus.webp" alt="Disney+" loading="lazy" width="66" height="36" style="max-width:120px;width:100%;object-fit:contain" decoding="async">
-                    <span class="service-cta">Sign Up →</span>
-                </a>
-                <a href="https://www.hulu.com/welcome" target="_blank" rel="noopener" class="streaming-card hulu">
-                    <img src="Images/Steaming Logos/hulu logo.webp" alt="Hulu" loading="lazy" width="107" height="36" style="max-width:120px;width:100%;object-fit:contain" decoding="async">
-                    <span class="service-cta">Start Free Trial →</span>
-                </a>
-                <a href="https://www.max.com" target="_blank" rel="noopener" class="streaming-card max">
-                    <img src="Images/Steaming Logos/hbo max.webp" alt="Max" loading="lazy" width="64" height="48" style="max-width:140px;width:100%;object-fit:contain" decoding="async">
-                    <span class="service-cta">Sign Up →</span>
-                </a>
-                <a href="https://tv.apple.com" target="_blank" rel="noopener" class="streaming-card appletv">
-                    <img src="Images/Steaming Logos/apple tv.webp" alt="Apple TV+" loading="lazy" width="96" height="36" style="max-width:120px;width:100%;object-fit:contain" decoding="async">
-                    <span class="service-cta">Try Free →</span>
-                </a>
-            </div>
-        </section>
     </main>
 
-        <div id="rt-footer-mount"></div>
+    <div id="rt-footer-mount"></div>
 
-    <script src="JS/comics-data.js"></script>
-    <script src="JS/games-data.js"></script>
-    <script src="JS/rt-cards.js"></script>
-    <script src="JS/home-render.js"></script>
-    <script src="JS/articles-data.js"></script>
-    <script>
-        (function () {
-            const grid = document.getElementById('recent-posts-grid');
-            if (!grid) return;
-            const recent = [...allArticles]
-                .sort((a, b) => new Date(b.date) - new Date(a.date))
-                .slice(0, 4);
-            recent.forEach(function (article) {
-                const a = document.createElement('a');
-                a.href = article.url;
-                a.className = 'popular-post-card';
-                a.innerHTML =
-                    '<img src="' + article.image + '" alt="' + article.title + '" width="400" height="225" loading="lazy" decoding="async">' +
-                    '<span class="popular-post-title">' + article.title + '</span>';
-                grid.appendChild(a);
-            });
-        })();
-    </script>
+    <script defer src="JS/shared.js"></script>
+    <script defer src="JS/reviews-data.js"></script>
+    <script defer src="JS/comics-data.js"></script>
+    <script defer src="JS/games-data.js"></script>
+    <script defer src="JS/articles-data.js"></script>
+    <script defer src="JS/rt-cards.js"></script>
+    <script defer src="JS/reviews.js"></script>
+    <script defer src="JS/home-render.js"></script>
     <script defer src="JS/nav.js"></script>
-    <script defer src="JS/newsletter.js"></script>
-<script defer src="JS/analytics.js"></script>
+    <script defer src="JS/analytics.js"></script>
 </body>
 </html>

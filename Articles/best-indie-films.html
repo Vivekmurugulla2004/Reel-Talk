@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script>if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
-    <script src="../JS/img-fallback.js"></script>
-    <link rel="icon" type="image/png" href="../favicon.png">
-    <link rel="apple-touch-icon" href="../favicon.png">
+    <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark")})()</script>
+    <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="manifest" href="../manifest.json">
+    <link rel="alternate" type="application/rss+xml" title="Reel Talk" href="../feed.xml">
+    <meta name="theme-color" content="#CF9FFF">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>No Budget, No Compromise: The Best Indie Films Ranked - Reel Talk</title>
     <meta name="description" content="Eight independent films that could not have been made any other way.">
     <link rel="stylesheet" href="../CSS/style.css">
     <link rel="stylesheet" href="../CSS/components.css">
-    <link rel="stylesheet" href="../CSS/articles.css">
     <link rel="stylesheet" href="../CSS/ranking.css">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Reel Talk">
@@ -21,40 +21,37 @@
     <meta property="og:url" content="https://reeltalkhub.com/Articles/best-indie-films.html">
     <meta property="og:image" content="https://reeltalkhub.com/Images/Article/Main/indie-films.webp">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="No Budget, No Compromise: The Best Indie Films Ranked - Reel Talk">
-    <meta name="twitter:description" content="Eight independent films that could not have been made any other way.">
-    <meta name="twitter:image" content="https://reeltalkhub.com/Images/Article/Main/indie-films.webp">
     <link rel="canonical" href="https://reeltalkhub.com/Articles/best-indie-films.html">
 </head>
 <body>
-    <header>
-        <div class="Header_Image">
-            <img src="../Images/Main/Reel Talk Logo Clear.webp" alt="Reel Talk Logo" width="100" height="100"/>
-        </div>
-        <div class="Header_Title">
-            <p class="Header_Title_text">All Things Screen & Play</p>
-        </div>
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <img src="../Images/Main/Reel Talk Logo Clear.webp" alt="" width="52" height="52">
+            <span class="brand-text"><span class="brand-name">Reel Talk</span><span class="brand-tag">All Things Screen &amp; Play</span></span>
+        </a>
+        <nav class="subheader" aria-label="Main">
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../reviews.html">Movies</a>
+                <a href="../games.html">Games</a>
+                <a href="../comics.html">Comics</a>
+                <a href="../articles.html">Articles</a>
+            </div>
+        </nav>
     </header>
-    <nav class="subheader">
-        <a href="../index.html">Home</a>
-        <a href="../reviews.html">Movie Reviews</a>
-        <a href="../games.html">Game Reviews</a>
-        <a href="../comics.html">Comic Reviews</a>
-        <a href="../articles.html">Articles</a>
-        <a href="../collections.html">Collections</a>
-    </nav>
 
     <main>
     <section class="ranking-hero">
         <div class="tag">Ranking</div>
         <h1>No Budget, No Compromise: The Best Indie Films Ranked</h1>
         <p class="subtitle">Eight films that could not have been made any other way</p>
+        <p class="byline">May 22, 2026 ‧ 6 min read</p>
     </section>
 
     <div class="ranking-wrap">
 
         <div class="intro-quote">
-            "Independent film is not a genre. It is a set of conditions under which a film gets made." - Sean Baker
+            "Independent film is not a genre. It is a set of conditions under which a film gets made." — Sean Baker
         </div>
 
         <p>Independent cinema exists in the gap between what studios are willing to fund and what filmmakers actually want to say. The best of it does not look like a compromise. It looks like the only way the film could have existed, shot on whatever budget was available with actors who were not yet famous and locations that studio productions would have dressed out of existence.</p>
@@ -168,12 +165,14 @@
 
     </div>
 
-    <script src="../JS/reviews-data.js"></script><script src="../JS/comics-data.js"></script><script src="../JS/games-data.js"></script><script src="../JS/articles-data.js"></script><script defer src="../JS/nav.js"></script>
-
-<script defer src="../JS/analytics.js"></script>
 </main>
 
     <div id="rt-footer-mount"></div>
-    <script defer src="../JS/newsletter.js"></script>
+    <script defer src="../JS/shared.js"></script>
+    <script defer src="../JS/articles-data.js"></script>
+    <script defer src="../JS/reviews-data.js"></script>
+    <script defer src="../JS/article-components.js"></script>
+    <script defer src="../JS/nav.js"></script>
+    <script defer src="../JS/analytics.js"></script>
 </body>
 </html>

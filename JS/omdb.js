@@ -1,53 +1,75 @@
 const OMDB_API_KEY = 'cbf175fb';
 const PLATFORMS = {
-    netflix:   { name: 'Netflix',     url: 'https://www.netflix.com',       cls: 'netflix',   img: '../Images/Steaming Logos/netflix.webp'      },
-    prime:     { name: 'Prime Video', url: 'https://www.primevideo.com',    cls: 'prime',     img: '../Images/Steaming Logos/prime video.webp'  },
-    disney:    { name: 'Disney+',     url: 'https://www.disneyplus.com',    cls: 'disney',    img: '../Images/Steaming Logos/disney plus.webp'  },
-    max:       { name: 'Max',         url: 'https://www.max.com',           cls: 'max',       img: '../Images/Steaming Logos/hbo max.webp'      },
-    hulu:      { name: 'Hulu',        url: 'https://www.hulu.com',          cls: 'hulu',      img: '../Images/Steaming Logos/hulu logo.webp'    },
-    appletv:   { name: 'Apple TV+',   url: 'https://tv.apple.com',          cls: 'appletv',   img: '../Images/Steaming Logos/apple tv.webp'     },
-    paramount: { name: 'Paramount+',  url: 'https://www.paramountplus.com', cls: 'paramount', img: null                                         },
-    peacock:   { name: 'Peacock',     url: 'https://www.peacocktv.com',     cls: 'peacock',   img: null                                         },
+    netflix:   { name: 'Netflix', img: '../Images/Streaming Logos/netflix.webp', size: [420, 113] },
+    prime:     { name: 'Prime Video', img: '../Images/Streaming Logos/prime video.webp', size: [420, 129] },
+    disney:    { name: 'Disney+', img: '../Images/Streaming Logos/disney plus.webp', size: [240, 130] },
+    max:       { name: 'HBO Max', img: '../Images/Streaming Logos/hbo max.webp', size: [240, 178] },
+    hulu:      { name: 'Hulu', img: '../Images/Streaming Logos/hulu logo.webp', size: [420, 141] },
+    appletv:   { name: 'Apple TV', img: '../Images/Streaming Logos/apple tv.webp', size: [420, 157] },
+    paramount: { name: 'Paramount+' },
+    peacock:   { name: 'Peacock' },
+    starz:     { name: 'Starz' },
+    criterion: { name: 'Criterion Channel' },
+    pluto:     { name: 'Pluto TV', note: 'Free with ads' },
+    xumo:      { name: 'Xumo Play', note: 'Free with ads' },
+    roku:      { name: 'Roku Channel', note: 'Free with ads' },
+    kanopy:    { name: 'Kanopy', note: 'Library card' },
+    hoopla:    { name: 'Hoopla', note: 'Library card' },
 };
+/* Film details go under the review: the writing comes first, and nothing above it moves when they arrive. */
 document.addEventListener('DOMContentLoaded', async function () {
     const article = document.querySelector('.movie-review');
     if (!article) return;
-    const streamingAttr = article.dataset.streaming;
-    if (streamingAttr) insertWhereToWatch(article, streamingAttr);
     const imdbId = article.dataset.imdbid;
-    if (!OMDB_API_KEY || OMDB_API_KEY === 'YOUR_OMDB_API_KEY' || !imdbId) return;
-    // Reserve space before the async fetch resolves so the block landing later doesn't shift the page (CLS).
-    const rating = article.querySelector('.review-rating');
-    const h4 = article.querySelector('h4');
-    const anchor = rating || h4;
-    let placeholder = null;
-    if (anchor) {
-        placeholder = document.createElement('div');
-        placeholder.className = 'omdb-reserve';
-        anchor.insertAdjacentElement('afterend', placeholder);
-    }
+    if (imdbId) {
+        const data = await loadDetails(imdbId);
+        if (data) article.insertAdjacentHTML('beforeend', detailsHtml(data));
+ }
+    insertWhereToWatch(article);
+});
+
+/* Scores barely change, so each film is only looked up once a week per visitor. */
+async function loadDetails(imdbId) {
+    const KEY = 'rt_omdb_' + imdbId;
+    const WEEK = 7 * 24 * 60 * 60 * 1000;
+    try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        if (saved && Date.now() - saved.at < WEEK) return saved.data;
+ } catch (e) { /* storage unavailable */ }
     try {
         const res = await fetch('https://www.omdbapi.com/?i=' + imdbId + '&apikey=' + OMDB_API_KEY);
-        if (!res.ok) { if (placeholder) placeholder.remove(); return; }
-        const data = await res.json();
-        if (data.Response === 'False') { if (placeholder) placeholder.remove(); return; }
-        insertOMDBBlock(article, data, placeholder);
-    } catch (e) { if (placeholder) placeholder.remove(); }
-});
-function insertWhereToWatch(article, streamingAttr) {
-    const keys = streamingAttr.split(',').map(k => k.trim()).filter(k => PLATFORMS[k]);
-    if (!keys.length) return;
-    const buttons = keys.map(key => {
-        const p = PLATFORMS[key];
-        const inner = p.img
-            ? '<img src="' + p.img + '" alt="' + p.name + '" class="wtw-logo">'
-            : p.name;
-        return '<a href="' + p.url + '" target="_blank" rel="noopener" class="wtw-btn ' + p.cls + '" aria-label="Watch on ' + p.name + '">' + inner + '</a>';
-    }).join('');
-    const html = '<div class="where-to-watch"><p class="wtw-label">Where to Watch</p><div class="wtw-links">' + buttons + '</div></div>';
-    article.insertAdjacentHTML('beforeend', html);
+        if (!res.ok) return null;
+        const full = await res.json();
+        if (full.Response === 'False') return null;
+        const data = { Title: full.Title, Year: full.Year, imdbID: full.imdbID, imdbRating: full.imdbRating, Ratings: full.Ratings, Director: full.Director, Actors: full.Actors };
+        try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), data: data })); } catch (e) { /* storage unavailable */ }
+        return data;
+ } catch (e) {
+        return null;
+ }
 }
-function insertOMDBBlock(article, data, placeholder) {
+
+/* Reads JS/streaming-data.js. Films with no entry there show nothing. */
+function insertWhereToWatch(article) {
+    const film = streaming[location.pathname.split('/').pop().replace(/\.html?$/, '')];
+    if (!film) return;
+    const buttons = Object.keys(film.on).filter(function (key) { return PLATFORMS[key]; }).map(function (key) {
+        const p = PLATFORMS[key];
+        const label = p.img
+            ? '<img src="' + p.img + '" alt="" width="' + p.size[0] + '" height="' + p.size[1] + '" loading="lazy" class="wtw-logo">'
+            : '<span>' + p.name + (p.note ? '<small>' + p.note + '</small>' : '') + '</span>';
+        return '<a href="' + film.on[key] + '" target="_blank" rel="noopener" class="wtw-btn ' + key + '"' +
+            (p.img ? ' aria-label="Watch on ' + p.name + '"' : '') + '>' + label + '</a>';
+    }).join('');
+    const none = film.rent ? 'Not on a streaming service yet, but you can rent or buy it.' : 'Not available to stream or rent yet.';
+    const month = new Date(streamingChecked + 'T12:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+    article.insertAdjacentHTML('beforeend',
+        '<div class="where-to-watch"><p class="wtw-label">Where to Watch</p>' +
+            (buttons ? '<div class="wtw-links">' + buttons + '</div>' : '<p class="omdb-meta">' + none + '</p>') +
+            '<p class="wtw-note">US services, checked ' + month + '. <a href="https://www.justwatch.com/us/movie/' + film.justwatch + '" target="_blank" rel="noopener">See all options on JustWatch</a></p>' +
+        '</div>');
+}
+function detailsHtml(data) {
     const imdb     = data.imdbRating !== 'N/A' ? data.imdbRating : null;
     const rt       = data.Ratings?.find(r => r.Source === 'Rotten Tomatoes')?.Value ?? null;
     const meta     = data.Ratings?.find(r => r.Source === 'Metacritic')?.Value?.replace('/100', '') ?? null;
@@ -56,27 +78,13 @@ function insertOMDBBlock(article, data, placeholder) {
     const imdbLink    = 'https://www.imdb.com/title/' + data.imdbID + '/';
     const trailerLink = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(data.Title + ' ' + data.Year + ' official trailer');
     const badges = [
-        imdb  ? '<a href="' + imdbLink + '" target="_blank" rel="noopener" class="rating-badge imdb">IMDb ★ ' + imdb + '</a>' : '',
-        rt    ? '<span class="rating-badge rt">🍅 ' + rt + '</span>' : '',
+        imdb  ? '<a href="' + imdbLink + '" target="_blank" rel="noopener" class="rating-badge imdb">IMDb ' + imdb + '</a>' : '',
+        rt    ? '<span class="rating-badge rt">Rotten Tomatoes ' + rt + '</span>' : '',
         meta  ? '<span class="rating-badge meta">Metacritic ' + meta + '</span>' : ''
     ].filter(Boolean).join('');
-    const html =
-        '<div class="omdb-info">' +
+    return '<div class="omdb-info"><p class="wtw-label">Film Details</p>' +
         (badges ? '<div class="omdb-ratings">' + badges + '</div>' : '') +
         (director ? '<p class="omdb-meta"><strong>Director:</strong> ' + director + '</p>' : '') +
         (cast ? '<p class="omdb-meta"><strong>Cast:</strong> ' + cast + '</p>' : '') +
-        '<a href="' + trailerLink + '" target="_blank" rel="noopener" class="trailer-btn">▶ Watch Trailer on YouTube</a></div>';
-    if (placeholder) {
-        placeholder.outerHTML = html;
-        return;
-    }
-    const rating = article.querySelector('.review-rating');
-    const h4 = article.querySelector('h4');
-    const anchor = rating || h4;
-    if (anchor) {
-        anchor.insertAdjacentHTML('afterend', html);
-    } else {
-        const firstP = article.querySelector('p');
-        if (firstP) firstP.insertAdjacentHTML('beforebegin', html);
-    }
+        '<a href="' + trailerLink + '" target="_blank" rel="noopener" class="trailer-btn">Watch Trailer on YouTube</a></div>';
 }

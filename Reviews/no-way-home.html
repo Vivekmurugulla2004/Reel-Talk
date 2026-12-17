@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script>if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
-    <script src="../JS/img-fallback.js"></script>
-    <link rel="icon" type="image/png" href="../favicon.png">
-    <link rel="apple-touch-icon" href="../favicon.png">
+    <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark")})()</script>
+    <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="manifest" href="../manifest.json">
+    <link rel="alternate" type="application/rss+xml" title="Reel Talk" href="../feed.xml">
+    <meta name="theme-color" content="#CF9FFF">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Spider-Man: No Way Home (2021) Review - Reel Talk</title>
@@ -14,7 +15,6 @@
 
     <link rel="stylesheet" href="../CSS/style.css">
     <link rel="stylesheet" href="../CSS/components.css">
-    <link rel="stylesheet" href="../CSS/reviews.css">
     <link rel="stylesheet" href="../CSS/review_details.css">
     <link rel="preconnect" href="https://www.omdbapi.com">
 
@@ -23,70 +23,56 @@
     <meta property="og:title" content="Spider-Man: No Way Home (2021) Review - Reel Talk">
     <meta property="og:description" content="No Way Home finally gives Tom Holland's Peter Parker a meaningful story, but the MCU style, multiverse spectacle, and franchise baggage keep it from being the movie his character deserved.">
     <meta property="og:url" content="https://reeltalkhub.com/Reviews/no-way-home.html">
-    <meta property="og:image" content="https://reeltalkhub.com/Images/Review/Review/no-way-home.jpg">
+    <meta property="og:image" content="https://reeltalkhub.com/Images/Main/share.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Spider-Man: No Way Home (2021) Review - Reel Talk">
-    <meta name="twitter:description" content="No Way Home finally gives Tom Holland's Peter Parker a meaningful story, but the MCU style, multiverse spectacle, and franchise baggage keep it from being the movie his character deserved.">
-    <meta name="twitter:image" content="https://reeltalkhub.com/Images/Review/Review/no-way-home.jpg">
 
     <link rel="canonical" href="https://reeltalkhub.com/Reviews/no-way-home.html">
 </head>
 
 <body>
-    <header>
-        <div class="Header_Image">
-            <img src="../Images/Main/Reel Talk Logo Clear.webp"
-                 alt="Reel Talk Logo"
-                 width="100"
-                 height="100"/>
-        </div>
-
-        <div class="Header_Title">
-            <p class="Header_Title_text">
-                All Things Screen & Play
-            </p>
-        </div>
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <img src="../Images/Main/Reel Talk Logo Clear.webp" alt="" width="52" height="52">
+            <span class="brand-text"><span class="brand-name">Reel Talk</span><span class="brand-tag">All Things Screen &amp; Play</span></span>
+        </a>
+        <nav class="subheader" aria-label="Main">
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../reviews.html">Movies</a>
+                <a href="../games.html">Games</a>
+                <a href="../comics.html">Comics</a>
+                <a href="../articles.html">Articles</a>
+            </div>
+        </nav>
     </header>
 
-    <nav class="subheader">
-        <a href="../index.html">Home</a>
-        <a href="../reviews.html">Movie Reviews</a>
-        <a href="../games.html">Game Reviews</a>
-        <a href="../comics.html">Comic Reviews</a>
-        <a href="../articles.html">Articles</a>
-        <a href="../collections.html">Collections</a>
-    </nav>
-
     <main>
-        <article class="movie-review" data-imdbid="tt10872600" data-streaming="disney">
+        <article class="movie-review" data-imdbid="tt10872600">
 
             <h1>
                 Spider-Man: No Way Home
             </h1>
 
-            <h3>
+            <p class="review-tagline">
                 The Peter Parker movie buried inside an MCU event
-            </h3>
+            </p>
 
-            <h4>
-                Superhero/Action ‧ 148 minutes ‧ PG-13 ‧ 2021 ‧ 6 min read
-            </h4>
+            <p class="review-meta">
+                Superhero/Action ‧ 148 minutes ‧ PG-13 ‧ 2021 ‧ 6 min read ‧ Reviewed September 9, 2026
+            </p>
 
-            <div class="review-rating">
-                <span class="rating-label">Rating</span>
+            <div class="review-rating" role="img" aria-label="Rating: 2 out of 5 stars">
                 <span class="rating-stars">★★☆☆☆</span>
                 <span class="rating-score">2 / 5</span>
             </div>
-
-            <div class="rt-panel-reserve" id="rt-panel-reserve"></div>
 
             <img fetchpriority="high"
                  src="../Images/Review/Review/no-way-home.jpg"
                  alt="Spider-Man: No Way Home review image"
                  width="893"
                  height="502"
-                 onerror="rtImgFallback(this)"/>
+                 onerror="window.rtImgFallback&&rtImgFallback(this)"/>
 
             <p class="top_quote">
                 "With great power, there must also come great responsibility."
@@ -224,18 +210,18 @@
 
         <div id="rt-related-mount"></div>
 
-        <script src="../JS/reviews-data.js"></script>
-        <script src="../JS/review-components.js"></script>
-        <script src="../JS/comics-data.js"></script>
-        <script src="../JS/games-data.js"></script>
-        <script src="../JS/articles-data.js"></script>
-        <script defer src="../JS/nav.js"></script>
-        <script defer src="../JS/omdb.js"></script>
-        <script defer src="../JS/analytics.js"></script>
     </main>
 
     <div id="rt-footer-mount"></div>
 
-    <script defer src="../JS/newsletter.js"></script>
+    <script defer src="../JS/shared.js"></script>
+    <script defer src="../JS/reviews-data.js"></script>
+    <script defer src="../JS/comics-data.js"></script>
+    <script defer src="../JS/games-data.js"></script>
+    <script defer src="../JS/review-components.js"></script>
+    <script defer src="../JS/streaming-data.js"></script>
+    <script defer src="../JS/omdb.js"></script>
+    <script defer src="../JS/nav.js"></script>
+    <script defer src="../JS/analytics.js"></script>
 </body>
 </html>

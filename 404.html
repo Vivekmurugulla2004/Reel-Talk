@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script>if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
-    <script src="JS/img-fallback.js"></script>
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="apple-touch-icon" href="favicon.png">
-    <link rel="manifest" href="manifest.json">
+    <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark")})()</script>
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="alternate" type="application/rss+xml" title="Reel Talk" href="/feed.xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Page Not Found - Reel Talk</title>
     <meta name="description" content="The page you're looking for doesn't exist. Head back to Reel Talk for movie, game, and comic reviews.">
     <meta name="robots" content="noindex, follow">
-    <link rel="stylesheet" href="CSS/style.css">
-    <link rel="stylesheet" href="CSS/components.css">
+    <link rel="stylesheet" href="/CSS/style.css">
+    <link rel="stylesheet" href="/CSS/components.css">
     <style>
         .not-found {
             max-width: 600px;
@@ -21,26 +21,23 @@
             text-align: center;
         }
         .not-found .not-found-code {
-            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-family: var(--rt-serif);
             font-size: 6rem;
             font-weight: 700;
-            color: var(--rt-violet);
+            color: var(--rt-accent);
             line-height: 1;
-            margin: 0 0 8px;
-        }
-        [data-theme="dark"] .not-found .not-found-code {
-            color: var(--rt-lilac);
+            margin: 0 0 24px;
         }
         .not-found h1 {
-            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-family: var(--rt-serif);
             font-size: 1.6rem;
-            color: var(--rt-ink);
+            color: var(--rt-text);
             margin: 0 0 16px;
         }
         .not-found p {
-            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-family: var(--rt-serif);
             font-size: 1rem;
-            color: #555;
+            color: var(--rt-text-muted);
             line-height: 1.7;
             margin: 0 0 40px;
         }
@@ -52,7 +49,7 @@
         }
         .not-found-link {
             display: inline-block;
-            font-family: 'Trebuchet MS', Arial, sans-serif;
+            font-family: var(--rt-sans);
             font-size: 0.88rem;
             font-weight: 600;
             padding: 10px 22px;
@@ -65,43 +62,37 @@
             color: #fff;
         }
         .not-found-link.primary:hover {
-            background: #6a22aa;
+            background: var(--rt-violet-deep);
             transform: translateY(-2px);
         }
         .not-found-link.secondary {
-            background: #f0e6ff;
-            color: var(--rt-violet);
+            background: var(--rt-surface-tint);
+            color: var(--rt-accent);
         }
         .not-found-link.secondary:hover {
-            background: var(--rt-lilac-soft);
+            background: var(--rt-lilac);
+            color: #1a0a2e;
             transform: translateY(-2px);
-        }
-        .not-found-divider {
-            border: none;
-            border-top: 2px solid var(--rt-lilac);
-            margin: 56px auto 0;
-            max-width: 200px;
         }
     </style>
     <meta name="theme-color" content="#CF9FFF">
 </head>
 <body>
-    <header>
-        <div class="Header_Image">
-            <img src="Images/Main/Reel Talk Logo Clear.webp" alt="Reel Talk Logo" width="100" height="100"/>
-        </div>
-        <div class="Header_Title">
-            <p class="Header_Title_text">All Things Screen & Play</p>
-        </div>
+    <header class="site-header">
+        <a class="brand" href="/index.html">
+            <img src="/Images/Main/Reel Talk Logo Clear.webp" alt="" width="52" height="52">
+            <span class="brand-text"><span class="brand-name">Reel Talk</span><span class="brand-tag">All Things Screen &amp; Play</span></span>
+        </a>
+        <nav class="subheader" aria-label="Main">
+            <div class="nav-links">
+                <a href="/index.html">Home</a>
+                <a href="/reviews.html">Movies</a>
+                <a href="/games.html">Games</a>
+                <a href="/comics.html">Comics</a>
+                <a href="/articles.html">Articles</a>
+            </div>
+        </nav>
     </header>
-    <nav class="subheader">
-        <a href="index.html">Home</a>
-        <a href="reviews.html">Movie Reviews</a>
-        <a href="games.html">Game Reviews</a>
-        <a href="comics.html">Comic Reviews</a>
-        <a href="articles.html">Articles</a>
-        <a href="collections.html">Collections</a>
-    </nav>
 
     <main>
         <div class="not-found">
@@ -112,25 +103,19 @@
                 Head back and find something worth watching instead.
             </p>
             <div class="not-found-links">
-                <a href="index.html" class="not-found-link primary">Back to Home</a>
-                <a href="reviews.html" class="not-found-link secondary">Movie Reviews</a>
-                <a href="games.html" class="not-found-link secondary">Game Reviews</a>
-                <a href="comics.html" class="not-found-link secondary">Comic Reviews</a>
+                <a href="/index.html" class="not-found-link primary">Back to Home</a>
+                <a href="/reviews.html" class="not-found-link secondary">Movie Reviews</a>
+                <a href="/games.html" class="not-found-link secondary">Game Reviews</a>
+                <a href="/comics.html" class="not-found-link secondary">Comic Reviews</a>
             </div>
-            <hr class="not-found-divider">
         </div>
     </main>
 
-    <footer class="site-footer">
-        <p class="footer-text">Find more of my work:</p>
-        <ul class="footer-links">
-            <li>&#127916; <a href="https://boxd.it/4HvP3">Letterboxd</a></li>
-            <li>&#128247; <a href="https://www.instagram.com/reeltalk_hub">Instagram</a></li>
-            <li>&#128231; <a href="index.html#newsletter">Newsletter</a></li>
-        </ul>
-    </footer>
+    <div id="rt-footer-mount"></div>
 
-    <script src="JS/reviews-data.js"></script><script src="JS/comics-data.js"></script><script src="JS/games-data.js"></script><script src="JS/articles-data.js"></script><script defer src="JS/nav.js"></script>
-<script defer src="JS/analytics.js"></script>
+    <script defer src="/JS/shared.js"></script>
+
+    <script defer src="/JS/nav.js"></script>
+    <script defer src="/JS/analytics.js"></script>
 </body>
 </html>

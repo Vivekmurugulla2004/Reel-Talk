@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script>if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
-    <script src="../JS/img-fallback.js"></script>
-    <link rel="icon" type="image/png" href="../favicon.png">
-    <link rel="apple-touch-icon" href="../favicon.png">
+    <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark")})()</script>
+    <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="manifest" href="../manifest.json">
+    <link rel="alternate" type="application/rss+xml" title="Reel Talk" href="../feed.xml">
+    <meta name="theme-color" content="#CF9FFF">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Dark Knight (2008) Review - Reel Talk</title>
     <meta name="description" content="The Dark Knight is not really a Batman movie. That is not a criticism. It is the most important thing to understand about why it works.">
     <link rel="stylesheet" href="../CSS/style.css">
     <link rel="stylesheet" href="../CSS/components.css">
-    <link rel="stylesheet" href="../CSS/reviews.css">
     <link rel="stylesheet" href="../CSS/review_details.css">
     <link rel="preconnect" href="https://www.omdbapi.com">
     <meta property="og:type" content="article">
@@ -22,49 +22,41 @@
     <meta property="og:url" content="https://reeltalkhub.com/Reviews/dark-knight.html">
     <meta property="og:image" content="https://reeltalkhub.com/Images/Review/Review/dark%20knight%20review%20image.webp">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="The Dark Knight (2008) Review - Reel Talk">
-    <meta name="twitter:description" content="The Dark Knight is not really a Batman movie. That is not a criticism. It is the most important thing to understand about why it works.">
-    <meta name="twitter:image" content="https://reeltalkhub.com/Images/Review/Review/dark%20knight%20review%20image.webp">
     <link rel="canonical" href="https://reeltalkhub.com/Reviews/dark-knight.html">
 </head>
 <body>
-    <header>
-        <div class="Header_Image">
-            <img src="../Images/Main/Reel Talk Logo Clear.webp" alt="Reel Talk Logo" width="100" height="100"/>
-        </div>
-        <div class="Header_Title">
-            <p class="Header_Title_text">
-                All Things Screen & Play
-            </p>
-        </div>
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <img src="../Images/Main/Reel Talk Logo Clear.webp" alt="" width="52" height="52">
+            <span class="brand-text"><span class="brand-name">Reel Talk</span><span class="brand-tag">All Things Screen &amp; Play</span></span>
+        </a>
+        <nav class="subheader" aria-label="Main">
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../reviews.html">Movies</a>
+                <a href="../games.html">Games</a>
+                <a href="../comics.html">Comics</a>
+                <a href="../articles.html">Articles</a>
+            </div>
+        </nav>
     </header>
-    <nav class="subheader">
-        <a href="../index.html">Home</a>
-        <a href="../reviews.html">Movie Reviews</a>
-        <a href="../games.html">Game Reviews</a>
-        <a href="../comics.html">Comic Reviews</a>
-        <a href="../articles.html">Articles</a>
-        <a href="../collections.html">Collections</a>
-    </nav>
 
     <main>
-    <article class="movie-review" data-imdbid="tt0468569" data-streaming="max">
+    <article class="movie-review" data-imdbid="tt0468569">
         <h1>
             The Dark Knight
         </h1>
-        <h3>
+        <p class="review-tagline">
             The Best Film That Almost Forgot It Was a Batman Movie
-        </h3>
-        <h4>
-            Action/Crime ‧ 152 minutes ‧ PG-13 ‧ 2008 ‧ 7 min read
-        </h4>
+        </p>
+        <p class="review-meta">
+            Superhero/Crime ‧ 152 minutes ‧ PG-13 ‧ 2008 ‧ 7 min read ‧ Reviewed February 20, 2023
+        </p>
 
-    <div class="review-rating">
-        <span class="rating-label">Rating</span>
-        <span class="rating-stars">★★★★½</span>
-        <span class="rating-score">4.5 / 5</span>
+    <div class="review-rating" role="img" aria-label="Rating: 5 out of 5 stars">
+        <span class="rating-stars">★★★★★</span>
+        <span class="rating-score">5 / 5</span>
     </div>
-        <div class="rt-panel-reserve" id="rt-panel-reserve"></div>
         <img fetchpriority="high" src="../Images/Review/Review/dark knight review image.webp" alt="The Dark Knight review image" width="893" height="502"/>
         <p class="top_quote">
             "You either die a hero, or you live long enough to see yourself become the villain."
@@ -76,7 +68,7 @@
             Heath Ledger's Joker is as good as everyone says, and that is worth stating plainly because the reputation has gotten so large it occasionally obscures the actual performance. What Ledger does is play a character with no coherent backstory and no stable motivation. The Joker changes his origin story twice in the film because the origin does not matter. What matters is the principle he represents, and Ledger commits to it so completely that every scene he is in feels genuinely unpredictable. The interrogation scene. The pencil. The hospital. None of it feels like acting. It feels like a problem the film cannot solve, which is the whole point.
         </p>
         <p class="review-paragraph">
-            The film's biggest weakness is Harvey Dent. Not the character himself. Aaron Eckhart is strong in the role and the first two acts give him real weight as Gotham's legitimate hope for justice. The problem is Two-Face. He arrives in the third act with roughly thirty minutes left and is gone before his arc can breathe. In a different version of this story, Harvey Dent's fall is the spine. Here it feels like a subplot the runtime cannot fully support. The transformation is rushed, the villainy is underwritten, and the film has to tell you how significant his fall is rather than letting you feel it. For a movie that earns almost everything else, that stands out.
+            If I have to pick at something, it is Harvey Dent. Not the character himself. Aaron Eckhart is strong in the role and the first two acts give him real weight as Gotham's legitimate hope for justice. The problem is Two-Face. He arrives in the third act with roughly thirty minutes left and is gone before his arc can breathe. In a different version of this story, Harvey Dent's fall is the spine. Here it feels like a subplot the runtime cannot fully support. The transformation is rushed, the villainy is underwritten, and the film has to tell you how significant his fall is rather than letting you feel it. For a movie that earns almost everything else, that stands out.
         </p>
         <p class="review-paragraph">
             Nolan's Gotham is also worth addressing. This is Chicago. It is a clean, modern, functional American city with good architecture and normal lighting. The gothic rot that makes Gotham feel like a city that deserves its criminals, the sense that it was always one bad night away from this, is mostly absent. That is a deliberate choice in service of the film's realist tone, and it works for what Nolan is making. But if you grew up with the comics or even Tim Burton's version of the city, there is something missing. Gotham should feel like a character. Here it mostly feels like a backdrop.
@@ -88,7 +80,7 @@
             This is also the film that changed what superhero movies were allowed to be, and that legacy is complicated. Before The Dark Knight, superhero films were spectacle with varying degrees of quality. After it, they were supposed to be serious. The problem is that the lesson most studios took was that dark and gritty equals depth, which produced years of films that confused grimness with substance. Man of Steel. Batman v Superman. The long shadow of a film that understood its own tone getting copied by films that only understood the surface of it. The Dark Knight set a trend that made a lot of superhero movies worse. The film itself is not responsible for that. It just turned out to be very easy to copy badly.
         </p>
         <p class="review-paragraph">
-            The Dark Knight gets a 4.5 out of 5. It is not a perfect Batman film. Gotham is bland, Two-Face is shortchanged, and Bruce Wayne is the least interesting person in his own movie. But it is a near-perfect crime thriller built around one of the best villain performances ever put on film, and it ends by doing something most superhero films are still too cautious to attempt. It made the hero lose and meant it. That counts for a lot.
+            The Dark Knight gets a 5 out of 5. I can list its problems. Gotham is bland, Two-Face is shortchanged, and Bruce Wayne is the least interesting person in his own movie. None of it matters once it starts, because this is a masterpiece. It is a crime thriller built around one of the best villain performances ever put on film, and it ends by doing something most superhero films are still too cautious to attempt. It made the hero lose and meant it. That counts for a lot.
         </p>
         <p class="bottom_quote">
             (Gordon probably had to do so much paperwork after this.)
@@ -96,13 +88,18 @@
     </article>
 
 <div id="rt-related-mount"></div>
-<script src="../JS/reviews-data.js"></script><script src="../JS/review-components.js"></script>
-<script src="../JS/comics-data.js"></script><script src="../JS/games-data.js"></script><script src="../JS/articles-data.js"></script><script defer src="../JS/nav.js"></script><script defer src="../JS/omdb.js"></script>
 
-<script defer src="../JS/analytics.js"></script>
 </main>
 
     <div id="rt-footer-mount"></div>
-    <script defer src="../JS/newsletter.js"></script>
+    <script defer src="../JS/shared.js"></script>
+    <script defer src="../JS/reviews-data.js"></script>
+    <script defer src="../JS/comics-data.js"></script>
+    <script defer src="../JS/games-data.js"></script>
+    <script defer src="../JS/review-components.js"></script>
+    <script defer src="../JS/streaming-data.js"></script>
+    <script defer src="../JS/omdb.js"></script>
+    <script defer src="../JS/nav.js"></script>
+    <script defer src="../JS/analytics.js"></script>
 </body>
 </html>

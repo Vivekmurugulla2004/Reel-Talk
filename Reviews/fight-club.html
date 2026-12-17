@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script>if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");</script>
-    <script src="../JS/img-fallback.js"></script>
-    <link rel="icon" type="image/png" href="../favicon.png">
-    <link rel="apple-touch-icon" href="../favicon.png">
+    <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark")})()</script>
+    <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="manifest" href="../manifest.json">
+    <link rel="alternate" type="application/rss+xml" title="Reel Talk" href="../feed.xml">
+    <meta name="theme-color" content="#CF9FFF">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fight Club (1999) Review - Reel Talk</title>
     <meta name="description" content="Fight Club got misread so thoroughly on release that the misreading became part of its legacy. The film is a diagnosis, not a celebration.">
     <link rel="stylesheet" href="../CSS/style.css">
     <link rel="stylesheet" href="../CSS/components.css">
-    <link rel="stylesheet" href="../CSS/reviews.css">
     <link rel="stylesheet" href="../CSS/review_details.css">
     <link rel="preconnect" href="https://www.omdbapi.com">
     <meta property="og:type" content="article">
@@ -22,49 +22,41 @@
     <meta property="og:url" content="https://reeltalkhub.com/Reviews/fight-club.html">
     <meta property="og:image" content="https://reeltalkhub.com/Images/Review/Review/fight%20club%20review%20image.webp">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Fight Club (1999) Review - Reel Talk">
-    <meta name="twitter:description" content="Fight Club got misread so thoroughly on release that the misreading became part of its legacy. The film is a diagnosis, not a celebration.">
-    <meta name="twitter:image" content="https://reeltalkhub.com/Images/Review/Review/fight%20club%20review%20image.webp">
     <link rel="canonical" href="https://reeltalkhub.com/Reviews/fight-club.html">
 </head>
 <body>
-    <header>
-        <div class="Header_Image">
-            <img src="../Images/Main/Reel Talk Logo Clear.webp" alt="Reel Talk Logo" width="100" height="100"/>
-        </div>
-        <div class="Header_Title">
-            <p class="Header_Title_text">
-                All Things Screen & Play
-            </p>
-        </div>
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <img src="../Images/Main/Reel Talk Logo Clear.webp" alt="" width="52" height="52">
+            <span class="brand-text"><span class="brand-name">Reel Talk</span><span class="brand-tag">All Things Screen &amp; Play</span></span>
+        </a>
+        <nav class="subheader" aria-label="Main">
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../reviews.html">Movies</a>
+                <a href="../games.html">Games</a>
+                <a href="../comics.html">Comics</a>
+                <a href="../articles.html">Articles</a>
+            </div>
+        </nav>
     </header>
-    <nav class="subheader">
-        <a href="../index.html">Home</a>
-        <a href="../reviews.html">Movie Reviews</a>
-        <a href="../games.html">Game Reviews</a>
-        <a href="../comics.html">Comic Reviews</a>
-        <a href="../articles.html">Articles</a>
-        <a href="../collections.html">Collections</a>
-    </nav>
 
     <main>
-    <article class="movie-review" data-imdbid="tt0137523" data-streaming="hulu">
+    <article class="movie-review" data-imdbid="tt0137523">
         <h1>
             Fight Club
         </h1>
-        <h3>
+        <p class="review-tagline">
             A Breakup Letter to Numbness
-        </h3>
-        <h4>
-            Drama/Thriller ‧ 139 minutes ‧ R ‧ 1999 ‧ 6 min read
-        </h4>
+        </p>
+        <p class="review-meta">
+            Thriller/Drama ‧ 139 minutes ‧ R ‧ 1999 ‧ 6 min read ‧ Reviewed August 26, 2024
+        </p>
 
-    <div class="review-rating">
-        <span class="rating-label">Rating</span>
-        <span class="rating-stars">★★★★½</span>
-        <span class="rating-score">4.5 / 5</span>
+    <div class="review-rating" role="img" aria-label="Rating: 5 out of 5 stars">
+        <span class="rating-stars">★★★★★</span>
+        <span class="rating-score">5 / 5</span>
     </div>
-        <div class="rt-panel-reserve" id="rt-panel-reserve"></div>
         <img fetchpriority="high" src="../Images/Review/Review/fight club review image.webp" alt="Fight Club review image" width="893" height="503"/>
         <p class="top_quote">
             "The first rule of Fight Club is: you do not talk about Fight Club."
@@ -88,7 +80,7 @@
             The twist holds up on repeated viewing because it was never a gimmick. The information is in the film from the beginning. What changes is how you interpret it, and that reorientation makes a second watch feel like reading a letter you misunderstood the first time. Small choices in the first act have entirely different meanings once you know what you are looking at. The film earns the reveal rather than ambushing you with it.
         </p>
         <p class="review-paragraph">
-            The only genuine weakness is the final act, which runs slightly past its own best moment. The closing sequence with the Pixies cue is perfect. What comes immediately before it is a few minutes too long. Fight Club gets a 4.5 out of 5. It is one of the most precisely constructed films of the nineties, and it has the rare quality of remaining genuinely uncomfortable even when you know everything that is coming.
+            The closing sequence with the Pixies cue is perfect. I could trim a minute or two from what comes right before it, and I have stopped caring. Fight Club gets a 5 out of 5. It might be the best movie I didn't fully understand the first time. It is one of the most precisely constructed films of the nineties, and it has the rare quality of remaining genuinely uncomfortable even when you know everything that is coming.
         </p>
         <p class="bottom_quote">
             (The IKEA catalog sequence is the most accurate thing ever filmed about men in their mid-twenties with disposable income.)
@@ -96,13 +88,18 @@
     </article>
 
 <div id="rt-related-mount"></div>
-<script src="../JS/reviews-data.js"></script><script src="../JS/review-components.js"></script>
-<script src="../JS/comics-data.js"></script><script src="../JS/games-data.js"></script><script src="../JS/articles-data.js"></script><script defer src="../JS/nav.js"></script><script defer src="../JS/omdb.js"></script>
 
-<script defer src="../JS/analytics.js"></script>
 </main>
 
     <div id="rt-footer-mount"></div>
-    <script defer src="../JS/newsletter.js"></script>
+    <script defer src="../JS/shared.js"></script>
+    <script defer src="../JS/reviews-data.js"></script>
+    <script defer src="../JS/comics-data.js"></script>
+    <script defer src="../JS/games-data.js"></script>
+    <script defer src="../JS/review-components.js"></script>
+    <script defer src="../JS/streaming-data.js"></script>
+    <script defer src="../JS/omdb.js"></script>
+    <script defer src="../JS/nav.js"></script>
+    <script defer src="../JS/analytics.js"></script>
 </body>
 </html>
