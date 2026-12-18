@@ -25,6 +25,11 @@ const prose = function (html) {
 };
 const plain = function (html) { return prose(html).replace(/<\/?(?:em|strong)>/g, ''); };
 
+/* The site keeps the swearing; the app shows the clean wording stored beside it, for its age rating. */
+const readPage = function (file) {
+    return fs.readFileSync(file, 'utf8').replace(/<span class="explicit" data-clean="([^"]*)">[\s\S]*?<\/span>/g, function (whole, clean) { return clean; });
+};
+
 /* Every element with this class, in page order. These never contain another element of the same tag, apart from divs (see ranking). */
 const all = function (html, tag, cls) {
     return Array.from(html.matchAll(new RegExp('<' + tag + '\\b[^>]*class="' + cls + '"[^>]*>([\\s\\S]*?)</' + tag + '>', 'g')), function (m) { return m[1]; });
@@ -40,7 +45,7 @@ function image(file) {
 }
 
 function review(item, kind, streaming, problems) {
-    const html = fs.readFileSync(item.url, 'utf8');
+    const html = readPage(item.url);
     const meta = parts(plain(first(html, 'p', 'review-meta')));
     const minutes = meta.find(function (m) { return / min read$/.test(m); });
     const film = kind === 'movie' ? streaming[item.slug] : undefined;
@@ -63,7 +68,11 @@ function review(item, kind, streaming, problems) {
         poster: image(item.poster),
         header: image(item.reviewImage),
         topQuote: plain(first(html, 'p', 'top_quote')) || undefined,
-        body: all(html, 'p', 'review-paragraph').map(prose).filter(Boolean),
+        /* Section headings go out as a paragraph that is all <strong>, so every installed app shows them in bold. */
+        body: Array.from(html.matchAll(/<(p|h2)\b[^>]*class="(review-paragraph|review-heading)"[^>]*>([\s\S]*?)<\/\1>/g), function (m) {
+            const text = prose(m[3]);
+            return text && m[1] === 'h2' ? '<strong>' + text + '</strong>' : text;
+        }).filter(Boolean),
         closing: prose(first(html, 'p', 'bottom_quote')) || undefined,
         similar: item.similarSlugs || [],
         franchise: item.franchise,
@@ -81,7 +90,7 @@ function review(item, kind, streaming, problems) {
 }
 
 function article(item, problems) {
-    const html = fs.readFileSync(item.url, 'utf8');
+    const html = readPage(item.url);
     const byline = parts(plain(first(html, 'p', 'byline')));
     const minutes = byline.find(function (m) { return / min read$/.test(m); });
     const updated = byline.map(function (m) { return (m.match(/^Updated (.+)$/) || [])[1]; }).find(Boolean);

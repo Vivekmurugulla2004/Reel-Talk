@@ -648,7 +648,7 @@ const allReviews = [
     "categories": [
       "superhero"
     ],
-    "rating": 5,
+    "rating": 4.5,
     "similarSlugs": [
       "sm2",
       "sm3",
