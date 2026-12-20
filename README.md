@@ -6,7 +6,7 @@ The site at [reeltalkhub.com](https://reeltalkhub.com). Plain HTML, CSS and Java
 
 1. Copy a page of the same kind from `Reviews/`, `Games/` or `Comic/`, rename it, and change the title, description, text, rating, date and `data-imdbid` (the `tt...` number in the film's IMDb address).
 2. Add an entry to `JS/reviews-data.js`, `JS/games-data.js` or `JS/comics-data.js`. The homepage, listing pages, search, Random and "More Reviews" all read from these files.
-3. Add a poster and a header image at the paths in that entry: posters about 450px wide, headers about 1280px wide, `.webp` or `.jpg`.
+3. Add a poster and a header image at the paths in that entry: posters about 450px wide, headers about 1600px wide, `.webp` or `.jpg`, each under 600 KB.
 4. Run `node tools/build.js`.
 
 For a movie, also add where it is streaming to `JS/streaming-data.js`.

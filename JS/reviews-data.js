@@ -23,8 +23,8 @@ const allReviews = [
     "slug": "across-the-spider-verse",
     "title": "Spider-Man: Across the Spider-Verse (2023)",
     "desc": "Across the Spider-Verse is the only good multiverse superhero movie, because it uses the idea to ask Miles Morales a question that hurts.",
-    "poster": "Images/Review/Poster/across-the-spider-verse.jpg",
-    "reviewImage": "Images/Review/Review/across-the-spider-verse.jpg",
+    "poster": "Images/Review/Poster/across-the-spider-verse.webp",
+    "reviewImage": "Images/Review/Review/across-the-spider-verse.webp",
     "url": "Reviews/across-the-spider-verse.html",
     "date": "2026-02-06",
     "genre": "Animation/Superhero",
@@ -37,8 +37,7 @@ const allReviews = [
       "spider-verse",
       "brand-new-day",
       "sm2"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "american-psycho",
@@ -83,8 +82,8 @@ const allReviews = [
     "slug": "brand-new-day",
     "title": "Spider-Man: Brand New Day (2026)",
     "desc": "Brand New Day lets Peter Parker live with everything he's lost and trusts that to be the story. I just wish I liked the villain.",
-    "poster": "Images/Review/Poster/brand-new-day.jpg",
-    "reviewImage": "Images/Review/Review/brand-new-day.jpg",
+    "poster": "Images/Review/Poster/brand-new-day.webp",
+    "reviewImage": "Images/Review/Review/brand-new-day.webp",
     "url": "Reviews/brand-new-day.html",
     "date": "2026-08-02",
     "genre": "Superhero/Action",
@@ -100,15 +99,14 @@ const allReviews = [
     "franchise": {
       "name": "Spider-Man (MCU)",
       "order": 4
-    },
-    "heroEligible": false
+    }
   },
   {
     "slug": "bumblebee",
     "title": "Bumblebee (2018)",
     "desc": "Bumblebee swaps explosions for a girl, her car, and a pile of 80s needle drops. It's sweet, it's fine, and I've cooled on it a bit.",
-    "poster": "Images/Review/Poster/bumblebee.jpg",
-    "reviewImage": "Images/Review/Review/bumblebee.jpg",
+    "poster": "Images/Review/Poster/bumblebee.webp",
+    "reviewImage": "Images/Review/Review/bumblebee.webp",
     "url": "Reviews/bumblebee.html",
     "date": "2026-09-18",
     "genre": "Sci-Fi/Action",
@@ -120,8 +118,7 @@ const allReviews = [
       "transformers-one",
       "transformers",
       "iron-man"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "bvs",
@@ -169,8 +166,8 @@ const allReviews = [
     "slug": "creed-iii",
     "title": "Creed III (2023)",
     "desc": "Michael B. Jordan directs himself, lets his love of anime loose, and turns a boxing movie into a fight between two men who should have talked years ago.",
-    "poster": "Images/Review/Poster/creed-iii.jpg",
-    "reviewImage": "Images/Review/Review/creed-iii.jpg",
+    "poster": "Images/Review/Poster/creed-iii.webp",
+    "reviewImage": "Images/Review/Review/creed-iii.webp",
     "url": "Reviews/creed-iii.html",
     "date": "2025-08-19",
     "genre": "Sports/Drama",
@@ -182,8 +179,7 @@ const allReviews = [
       "drive",
       "f1",
       "spider-man"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "dark-knight",
@@ -214,8 +210,8 @@ const allReviews = [
     "slug": "dark-of-the-moon",
     "title": "Transformers: Dark of the Moon (2011)",
     "desc": "Dark of the Moon turns your brain to sludge for two and a half hours, then asks you to clap for an execution.",
-    "poster": "Images/Review/Poster/dark-of-the-moon.jpg",
-    "reviewImage": "Images/Review/Review/dark-of-the-moon.jpg",
+    "poster": "Images/Review/Poster/dark-of-the-moon.webp",
+    "reviewImage": "Images/Review/Review/dark-of-the-moon.webp",
     "url": "Reviews/dark-of-the-moon.html",
     "date": "2026-09-18",
     "genre": "Sci-Fi/Action",
@@ -227,15 +223,14 @@ const allReviews = [
       "revenge-of-the-fallen",
       "transformers",
       "transformers-one"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "digger",
     "title": "Digger (2026)",
     "desc": "Digger thinks that noticing powerful people are terrible counts as courage. Having a point isn't the same as making a good movie.",
-    "poster": "Images/Review/Poster/digger.jpg",
-    "reviewImage": "Images/Review/Review/digger.jpg",
+    "poster": "Images/Review/Poster/digger.webp",
+    "reviewImage": "Images/Review/Review/digger.webp",
     "url": "Reviews/digger.html",
     "date": "2026-10-17",
     "genre": "Comedy/Drama",
@@ -248,8 +243,7 @@ const allReviews = [
       "parasite",
       "f1",
       "american-psycho"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "drive",
@@ -274,8 +268,8 @@ const allReviews = [
     "slug": "eega",
     "title": "Eega (2012)",
     "desc": "A man is murdered, comes back as a housefly, and goes after his killer. Eega is the kind of idea Hollywood would be too scared to touch.",
-    "poster": "Images/Review/Poster/eega.jpg",
-    "reviewImage": "Images/Review/Review/eega.jpg",
+    "poster": "Images/Review/Poster/eega.webp",
+    "reviewImage": "Images/Review/Review/eega.webp",
     "url": "Reviews/eega.html",
     "date": "2022-07-28",
     "genre": "Fantasy/Comedy",
@@ -289,15 +283,14 @@ const allReviews = [
       "baahubali",
       "kalki",
       "godzilla"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "f1",
     "title": "F1 (2025)",
     "desc": "The more I think about F1, the less I like it. The racing looks incredible, and the movie around it came out of a drawer.",
-    "poster": "Images/Review/Poster/f1.jpg",
-    "reviewImage": "Images/Review/Review/f1.jpg",
+    "poster": "Images/Review/Poster/f1.webp",
+    "reviewImage": "Images/Review/Review/f1.webp",
     "url": "Reviews/f1.html",
     "date": "2026-02-04",
     "genre": "Sports/Drama",
@@ -309,15 +302,14 @@ const allReviews = [
       "creed-iii",
       "drive",
       "digger"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "far-from-home",
     "title": "Spider-Man: Far From Home (2019)",
     "desc": "Far From Home sends Peter Parker to Europe and then spends the whole trip talking about somebody else.",
-    "poster": "Images/Review/Poster/far-from-home.jpg",
-    "reviewImage": "Images/Review/Review/far-from-home.jpg",
+    "poster": "Images/Review/Poster/far-from-home.webp",
+    "reviewImage": "Images/Review/Review/far-from-home.webp",
     "url": "Reviews/far-from-home.html",
     "date": "2026-09-09",
     "genre": "Superhero/Action",
@@ -333,8 +325,7 @@ const allReviews = [
     "franchise": {
       "name": "Spider-Man (MCU)",
       "order": 2
-    },
-    "heroEligible": false
+    }
   },
   {
     "slug": "fight-club",
@@ -378,8 +369,8 @@ const allReviews = [
     "slug": "homecoming",
     "title": "Spider-Man: Homecoming (2017)",
     "desc": "Homecoming lets Peter Parker be fifteen, and it's a blast for it. I just wish it cared about Peter as much as it cares about the suit.",
-    "poster": "Images/Review/Poster/homecoming.jpg",
-    "reviewImage": "Images/Review/Review/homecoming.jpg",
+    "poster": "Images/Review/Poster/homecoming.webp",
+    "reviewImage": "Images/Review/Review/homecoming.webp",
     "url": "Reviews/homecoming.html",
     "date": "2026-07-29",
     "genre": "Superhero/Action",
@@ -395,15 +386,14 @@ const allReviews = [
     "franchise": {
       "name": "Spider-Man (MCU)",
       "order": 1
-    },
-    "heroEligible": false
+    }
   },
   {
     "slug": "iron-man",
     "title": "Iron Man (2008)",
     "desc": "Iron Man gives you a terrible man, makes him look at what he's done, and lets him build something out of it. It still has teeth.",
-    "poster": "Images/Review/Poster/iron-man.jpg",
-    "reviewImage": "Images/Review/Review/iron-man.jpg",
+    "poster": "Images/Review/Poster/iron-man.webp",
+    "reviewImage": "Images/Review/Review/iron-man.webp",
     "url": "Reviews/iron-man.html",
     "date": "2026-07-28",
     "genre": "Superhero/Action",
@@ -416,8 +406,7 @@ const allReviews = [
       "homecoming",
       "dark-knight"
     ],
-    "editorsPick": 10,
-    "heroEligible": false
+    "editorsPick": 10
   },
   {
     "slug": "kalki",
@@ -469,8 +458,8 @@ const allReviews = [
     "slug": "no-way-home",
     "title": "Spider-Man: No Way Home (2021)",
     "desc": "Peter Parker finally gets a backbone in No Way Home. I just wish the movie trusted him to carry it by himself.",
-    "poster": "Images/Review/Poster/no-way-home.jpg",
-    "reviewImage": "Images/Review/Review/no-way-home.jpg",
+    "poster": "Images/Review/Poster/no-way-home.webp",
+    "reviewImage": "Images/Review/Review/no-way-home.webp",
     "url": "Reviews/no-way-home.html",
     "date": "2026-09-09",
     "genre": "Superhero/Action",
@@ -486,8 +475,7 @@ const allReviews = [
     "franchise": {
       "name": "Spider-Man (MCU)",
       "order": 3
-    },
-    "heroEligible": false
+    }
   },
   {
     "slug": "parasite",
@@ -513,8 +501,8 @@ const allReviews = [
     "slug": "quantumania",
     "title": "Ant-Man and the Wasp: Quantumania (2023)",
     "desc": "Quantumania feels like it was written the day before the shoot by someone who forgot movies are supposed to make you feel something.",
-    "poster": "Images/Review/Poster/quantumania.jpg",
-    "reviewImage": "Images/Review/Review/quantumania.jpg",
+    "poster": "Images/Review/Poster/quantumania.webp",
+    "reviewImage": "Images/Review/Review/quantumania.webp",
     "url": "Reviews/quantumania.html",
     "date": "2025-08-19",
     "genre": "Superhero/Action",
@@ -526,15 +514,14 @@ const allReviews = [
       "thor-love-and-thunder",
       "the-avengers",
       "far-from-home"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "return-of-the-jedi",
     "title": "Return of the Jedi (1983)",
     "desc": "Return of the Jedi gets mocked for its teddy bears. It also has the single greatest thing Luke Skywalker ever does.",
-    "poster": "Images/Review/Poster/return-of-the-jedi.jpg",
-    "reviewImage": "Images/Review/Review/return-of-the-jedi.jpg",
+    "poster": "Images/Review/Poster/return-of-the-jedi.webp",
+    "reviewImage": "Images/Review/Review/return-of-the-jedi.webp",
     "url": "Reviews/return-of-the-jedi.html",
     "date": "2026-09-10",
     "genre": "Sci-Fi/Fantasy",
@@ -546,15 +533,14 @@ const allReviews = [
       "star-wars",
       "the-last-jedi",
       "sw3"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "revenge-of-the-fallen",
     "title": "Transformers: Revenge of the Fallen (2009)",
     "desc": "Revenge of the Fallen is hateful, incoherent, and endless. I don't care how many computers they burned out making it.",
-    "poster": "Images/Review/Poster/revenge-of-the-fallen.jpg",
-    "reviewImage": "Images/Review/Review/revenge-of-the-fallen.jpg",
+    "poster": "Images/Review/Poster/revenge-of-the-fallen.webp",
+    "reviewImage": "Images/Review/Review/revenge-of-the-fallen.webp",
     "url": "Reviews/revenge-of-the-fallen.html",
     "date": "2026-09-18",
     "genre": "Sci-Fi/Action",
@@ -566,15 +552,14 @@ const allReviews = [
       "dark-of-the-moon",
       "transformers",
       "bumblebee"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "rogue-one",
     "title": "Rogue One: A Star Wars Story (2016)",
     "desc": "Rogue One has a great last half hour and nobody in it. I had an even worse time than I remembered.",
-    "poster": "Images/Review/Poster/rogue-one.jpg",
-    "reviewImage": "Images/Review/Review/rogue-one.jpg",
+    "poster": "Images/Review/Poster/rogue-one.webp",
+    "reviewImage": "Images/Review/Review/rogue-one.webp",
     "url": "Reviews/rogue-one.html",
     "date": "2026-09-10",
     "genre": "Sci-Fi/Fantasy",
@@ -586,8 +571,7 @@ const allReviews = [
       "star-wars",
       "sw3",
       "the-force-awakens"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "sm2",
@@ -663,8 +647,8 @@ const allReviews = [
     "slug": "spider-verse",
     "title": "Spider-Man: Into the Spider-Verse (2018)",
     "desc": "Into the Spider-Verse is the perfect cure for anyone tired of the same old Spidey story, and the best possible introduction to Miles Morales.",
-    "poster": "Images/Review/Poster/spider-verse.jpg",
-    "reviewImage": "Images/Review/Review/spider-verse.jpg",
+    "poster": "Images/Review/Poster/spider-verse.webp",
+    "reviewImage": "Images/Review/Review/spider-verse.webp",
     "url": "Reviews/spider-verse.html",
     "date": "2026-02-06",
     "genre": "Animation/Superhero",
@@ -677,8 +661,7 @@ const allReviews = [
       "across-the-spider-verse",
       "spider-man",
       "sm2"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "spirited-away",
@@ -704,8 +687,8 @@ const allReviews = [
     "slug": "star-wars",
     "title": "Star Wars (1977)",
     "desc": "A farm boy, a princess, a smuggler, and the cleanest adventure story ever put on film. Star Wars is a masterpiece and I won't be argued with.",
-    "poster": "Images/Review/Poster/star-wars.jpg",
-    "reviewImage": "Images/Review/Review/star-wars.jpg",
+    "poster": "Images/Review/Poster/star-wars.webp",
+    "reviewImage": "Images/Review/Review/star-wars.webp",
     "url": "Reviews/star-wars.html",
     "date": "2026-09-10",
     "genre": "Sci-Fi/Fantasy",
@@ -717,15 +700,14 @@ const allReviews = [
       "return-of-the-jedi",
       "the-last-jedi",
       "rogue-one"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "supergirl",
     "title": "Supergirl (2026)",
     "desc": "Milly Alcock is a great Kara Zor-El. Supergirl gives her a rushed plot, a bland villain, and a Lobo nobody needed.",
-    "poster": "Images/Review/Poster/supergirl.jpg",
-    "reviewImage": "Images/Review/Review/supergirl.jpg",
+    "poster": "Images/Review/Poster/supergirl.webp",
+    "reviewImage": "Images/Review/Review/supergirl.webp",
     "url": "Reviews/supergirl.html",
     "date": "2026-10-12",
     "genre": "Superhero/Action",
@@ -737,8 +719,7 @@ const allReviews = [
       "superman",
       "superman-1978",
       "quantumania"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "superman",
@@ -767,8 +748,8 @@ const allReviews = [
     "slug": "superman-1978",
     "title": "Superman (1978)",
     "desc": "For years I insisted Superman: The Movie couldn't be perfect. I was wrong. Christopher Reeve and Richard Donner built the whole genre and nobody has topped it.",
-    "poster": "Images/Review/Poster/superman-1978.jpg",
-    "reviewImage": "Images/Review/Review/superman-1978.jpg",
+    "poster": "Images/Review/Poster/superman-1978.webp",
+    "reviewImage": "Images/Review/Review/superman-1978.webp",
     "url": "Reviews/superman-1978.html",
     "date": "2026-07-28",
     "genre": "Superhero/Action",
@@ -780,15 +761,14 @@ const allReviews = [
       "superman",
       "supergirl",
       "superman-returns"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "superman-returns",
     "title": "Superman Returns (2006)",
     "desc": "The most joyless take on Superman ever put to film. He isn't a man here. He's a statue that stares through your window.",
-    "poster": "Images/Review/Poster/superman-returns.jpg",
-    "reviewImage": "Images/Review/Review/superman-returns.jpg",
+    "poster": "Images/Review/Poster/superman-returns.webp",
+    "reviewImage": "Images/Review/Review/superman-returns.webp",
     "url": "Reviews/superman-returns.html",
     "date": "2026-07-28",
     "genre": "Superhero/Action",
@@ -804,15 +784,14 @@ const allReviews = [
     "franchise": {
       "name": "Superman (Donner Continuity)",
       "order": 3
-    },
-    "heroEligible": false
+    }
   },
   {
     "slug": "sw3",
     "title": "Star Wars: Episode III - Revenge of the Sith (2005)",
     "desc": "Revenge of the Sith is the tragedy of Anakin Skywalker, and I spent the whole thing wishing it was about Obi-Wan.",
     "poster": "Images/Review/Poster/sw3 poster.webp",
-    "reviewImage": "Images/Review/Review/sw3 review image.avif",
+    "reviewImage": "Images/Review/Review/sw3.webp",
     "url": "Reviews/sw3.html",
     "date": "2026-09-10",
     "genre": "Sci-Fi/Fantasy",
@@ -857,8 +836,8 @@ const allReviews = [
     "slug": "tasm2",
     "title": "The Amazing Spider-Man 2 (2014)",
     "desc": "Andrew Garfield is great. Emma Stone is great. They're trapped in a movie that keeps wandering off to advertise something else.",
-    "poster": "Images/Review/Poster/tasm2.jpg",
-    "reviewImage": "Images/Review/Review/tasm2.jpg",
+    "poster": "Images/Review/Poster/tasm2.webp",
+    "reviewImage": "Images/Review/Review/tasm2.webp",
     "url": "Reviews/tasm2.html",
     "date": "2026-09-09",
     "genre": "Superhero/Action",
@@ -874,15 +853,14 @@ const allReviews = [
     "franchise": {
       "name": "The Amazing Spider-Man",
       "order": 2
-    },
-    "heroEligible": false
+    }
   },
   {
     "slug": "the-avengers",
     "title": "The Avengers (2012)",
     "desc": "Six heroes, one team, and a final battle that still lives up to its reputation, even when the rest looks like a CW show.",
-    "poster": "Images/Review/Poster/the-avengers.jpg",
-    "reviewImage": "Images/Review/Review/the-avengers.jpg",
+    "poster": "Images/Review/Poster/the-avengers.webp",
+    "reviewImage": "Images/Review/Review/the-avengers.webp",
     "url": "Reviews/the-avengers.html",
     "date": "2026-07-30",
     "genre": "Superhero/Action",
@@ -894,15 +872,14 @@ const allReviews = [
       "iron-man",
       "dark-knight",
       "homecoming"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "the-force-awakens",
     "title": "Star Wars: The Force Awakens (2015)",
     "desc": "The Force Awakens copies the greatest movie ever made. You can call that lazy. I call it a decent Friday night.",
-    "poster": "Images/Review/Poster/the-force-awakens.jpg",
-    "reviewImage": "Images/Review/Review/the-force-awakens.jpg",
+    "poster": "Images/Review/Poster/the-force-awakens.webp",
+    "reviewImage": "Images/Review/Review/the-force-awakens.webp",
     "url": "Reviews/the-force-awakens.html",
     "date": "2026-09-10",
     "genre": "Sci-Fi/Fantasy",
@@ -914,15 +891,14 @@ const allReviews = [
       "the-last-jedi",
       "star-wars",
       "return-of-the-jedi"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "the-last-jedi",
     "title": "Star Wars: The Last Jedi (2017)",
     "desc": "Everything with Rey, Kylo, and Luke in The Last Jedi is fantastic. Everything with Finn and Rose is a field trip.",
-    "poster": "Images/Review/Poster/the-last-jedi.jpg",
-    "reviewImage": "Images/Review/Review/the-last-jedi.jpg",
+    "poster": "Images/Review/Poster/the-last-jedi.webp",
+    "reviewImage": "Images/Review/Review/the-last-jedi.webp",
     "url": "Reviews/the-last-jedi.html",
     "date": "2026-09-10",
     "genre": "Sci-Fi/Fantasy",
@@ -934,15 +910,14 @@ const allReviews = [
       "the-force-awakens",
       "return-of-the-jedi",
       "star-wars"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "the-truman-show",
     "title": "The Truman Show (1998)",
     "desc": "I keep thinking about The Truman Show and what it says about being a person. It's going to get better and better as we get older.",
-    "poster": "Images/Review/Poster/the-truman-show.jpg",
-    "reviewImage": "Images/Review/Review/the-truman-show.jpg",
+    "poster": "Images/Review/Poster/the-truman-show.webp",
+    "reviewImage": "Images/Review/Review/the-truman-show.webp",
     "url": "Reviews/the-truman-show.html",
     "date": "2026-02-17",
     "genre": "Comedy/Drama",
@@ -955,15 +930,14 @@ const allReviews = [
       "500dos",
       "fight-club",
       "parasite"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "thor-love-and-thunder",
     "title": "Thor: Love and Thunder (2022)",
     "desc": "Thor: Love and Thunder has a dying woman, a grieving father, and Christian Bale, and it can't stop telling jokes long enough to look at them.",
-    "poster": "Images/Review/Poster/thor-love-and-thunder.jpg",
-    "reviewImage": "Images/Review/Review/thor-love-and-thunder.jpg",
+    "poster": "Images/Review/Poster/thor-love-and-thunder.webp",
+    "reviewImage": "Images/Review/Review/thor-love-and-thunder.webp",
     "url": "Reviews/thor-love-and-thunder.html",
     "date": "2022-07-28",
     "genre": "Superhero/Comedy",
@@ -976,8 +950,7 @@ const allReviews = [
       "quantumania",
       "the-avengers",
       "iron-man"
-    ],
-    "heroEligible": false
+    ]
   },
   {
     "slug": "transformers",
@@ -1006,8 +979,8 @@ const allReviews = [
     "slug": "transformers-one",
     "title": "Transformers One (2024)",
     "desc": "The first half of Transformers One is a bit bland. By the end, everyone in the room was quiet. Thank god for this film.",
-    "poster": "Images/Review/Poster/transformers-one.jpg",
-    "reviewImage": "Images/Review/Review/transformers-one.jpg",
+    "poster": "Images/Review/Poster/transformers-one.webp",
+    "reviewImage": "Images/Review/Review/transformers-one.webp",
     "url": "Reviews/transformers-one.html",
     "date": "2026-09-18",
     "genre": "Animation/Sci-Fi",
@@ -1020,7 +993,6 @@ const allReviews = [
       "bumblebee",
       "transformers",
       "spider-verse"
-    ],
-    "heroEligible": false
+    ]
   }
 ];

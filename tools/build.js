@@ -98,6 +98,13 @@ const pages = fs.readdirSync('.').filter(function (f) { return f.endsWith('.html
 });
 const expected = new Set(reviews.flatMap(function (r) { return [r.poster, r.reviewImage]; }));
 const missingImages = new Set(Array.from(expected).filter(function (f) { return !fs.existsSync(f); }));
+/* A picture saved from a web page can turn out to be the page itself, and a huge one slows the site down. */
+expected.forEach(function (f) {
+    if (missingImages.has(f)) return;
+    const data = fs.readFileSync(f);
+    if (/^\s*</.test(data.toString('latin1', 0, 200))) problems.push(f + ' is a saved web page, not a picture');
+    if (data.length > 600 * 1024) problems.push(f + ' is ' + Math.round(data.length / 1024) + ' KB. Shrink it to under 600 KB');
+});
 pages.forEach(function (page) {
     for (const m of read(page).matchAll(/(?:href|src)="([^"#?]+)/g)) {
         if (/^(https?:|mailto:|data:)/.test(m[1])) continue;
