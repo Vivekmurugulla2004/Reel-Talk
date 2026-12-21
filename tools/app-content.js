@@ -48,7 +48,7 @@ function review(item, kind, streaming, problems) {
     const html = readPage(item.url);
     const meta = parts(plain(first(html, 'p', 'review-meta')));
     const minutes = meta.find(function (m) { return / min read$/.test(m); });
-    const film = kind === 'movie' ? streaming[item.slug] : undefined;
+    const film = kind === 'movie' ? streaming[item.slug] || undefined : undefined;
     const out = {
         id: item.slug,
         kind: kind,
