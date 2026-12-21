@@ -125,7 +125,7 @@ everything.forEach(function (r) {
 
 const films = load('streaming-data.js', 'streaming');
 reviews.forEach(function (r) {
-    if (!films[r.slug]) problems.push(r.slug + ' has no Where to Watch entry in JS/streaming-data.js');
+    if (!(r.slug in films)) problems.push(r.slug + ' has no Where to Watch entry in JS/streaming-data.js');
     const shown = (read(r.url).match(/review-meta">\s*([^‧]+?)\s*‧/) || [])[1];
     if (shown !== r.genre) problems.push(r.url + ' shows the genre "' + shown + '" but its data says "' + r.genre + '"');
 });
@@ -133,7 +133,7 @@ const checked = load('streaming-data.js', 'streamingChecked');
 
 /* ---------- Content for the app ---------- */
 const omdb = new Function('document', read('JS/omdb.js') + '; return { platforms: PLATFORMS, omdbKey: OMDB_API_KEY }')({ addEventListener: function () {} });
-Object.keys(films).forEach(function (slug) {
+Object.keys(films).filter(function (slug) { return films[slug]; }).forEach(function (slug) {
     Object.keys(films[slug].on).forEach(function (key) {
         if (!omdb.platforms[key]) problems.push('JS/streaming-data.js lists the unknown service "' + key + '" for ' + slug);
     });

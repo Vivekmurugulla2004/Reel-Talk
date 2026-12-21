@@ -7,6 +7,13 @@
   <language>en-us</language>
   <atom:link href="https://reeltalkhub.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Avengers: Doomsday (2026)</title>
+    <link>https://reeltalkhub.com/Reviews/avengers-doomsday.html</link>
+    <guid>https://reeltalkhub.com/Reviews/avengers-doomsday.html</guid>
+    <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+    <description>An expensive exercise in assembling recognizable pieces and hoping the audience supplies the meaning.</description>
+  </item>
+  <item>
     <title>Every Star Wars Movie, Ranked</title>
     <link>https://reeltalkhub.com/Articles/star-wars-ranking.html</link>
     <guid>https://reeltalkhub.com/Articles/star-wars-ranking.html</guid>
@@ -208,13 +215,6 @@
     <guid>https://reeltalkhub.com/Reviews/bvs.html</guid>
     <pubDate>Tue, 28 Jul 2026 12:00:00 GMT</pubDate>
     <description>Batman v Superman turns an immigrant farm kid into a hollow idol, then asks us to be grateful for him. One of the ugliest things ever done to Superman.</description>
-  </item>
-  <item>
-    <title>Iron Man (2008)</title>
-    <link>https://reeltalkhub.com/Reviews/iron-man.html</link>
-    <guid>https://reeltalkhub.com/Reviews/iron-man.html</guid>
-    <pubDate>Tue, 28 Jul 2026 12:00:00 GMT</pubDate>
-    <description>Iron Man gives you a terrible man, makes him look at what he's done, and lets him build something out of it. It still has teeth.</description>
   </item>
 </channel>
 </rss>

@@ -875,6 +875,25 @@ const allReviews = [
     ]
   },
   {
+    "slug": "avengers-doomsday",
+    "title": "Avengers: Doomsday (2026)",
+    "desc": "An expensive exercise in assembling recognizable pieces and hoping the audience supplies the meaning.",
+    "poster": "Images/Review/Poster/avengers-doomsday.webp",
+    "reviewImage": "Images/Review/Review/avengers-doomsday.webp",
+    "url": "Reviews/avengers-doomsday.html",
+    "date": "2026-12-21",
+    "genre": "Superhero/Action",
+    "categories": [
+      "superhero"
+    ],
+    "rating": 1.5,
+    "similarSlugs": [
+      "the-avengers",
+      "no-way-home",
+      "quantumania"
+    ]
+  },
+  {
     "slug": "the-force-awakens",
     "title": "Star Wars: The Force Awakens (2015)",
     "desc": "The Force Awakens copies the greatest movie ever made. You can call that lazy. I call it a decent Friday night.",
