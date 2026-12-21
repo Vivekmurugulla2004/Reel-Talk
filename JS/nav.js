@@ -180,6 +180,7 @@
     function setMenu(open) {
         nav.classList.toggle('nav-open', open);
         menuBtn.setAttribute('aria-expanded', open);
+        document.documentElement.classList.toggle('menu-open', open);
     }
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.addEventListener('click', function () {
@@ -187,16 +188,22 @@
         setMenu(!nav.classList.contains('nav-open'));
     });
 
+    /* Swiping the menu back towards the edge closes it */
+    const links = nav.querySelector('.nav-links');
+    let swipeX = 0;
+    links.addEventListener('touchstart', function (e) { swipeX = e.changedTouches[0].clientX; }, { passive: true });
+    links.addEventListener('touchend', function (e) { if (e.changedTouches[0].clientX - swipeX > 50) setMenu(false); }, { passive: true });
+
     nav.append(randomBtn, search, themeBtn, menuBtn);
 
     document.addEventListener('click', function (e) {
         if (!search.contains(e.target)) setSearch(false);
-        if (!nav.contains(e.target)) setMenu(false);
+        if (!nav.contains(e.target) || e.target === nav) setMenu(false);
     });
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
             if (!panel.hidden) setSearch(false, true);
-            setMenu(false);
+            if (nav.classList.contains('nav-open')) { setMenu(false); menuBtn.focus(); }
         }
         /* "/" opens search from anywhere, unless the visitor is typing */
         if (e.key === '/' && !e.metaKey && !e.ctrlKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
