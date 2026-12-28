@@ -238,28 +238,6 @@
         shareRow.appendChild(share);
     }
 
-    /* ---------- Newsletter and footer ---------- */
-    const footer = document.getElementById('rt-footer-mount');
-    if (footer) {
-        footer.outerHTML =
-            '<section class="newsletter-section" id="newsletter" aria-labelledby="newsletter-heading"><div class="newsletter-inner">' +
-                '<div><h2 class="newsletter-heading" id="newsletter-heading">Stay in the Loop</h2>' +
-                '<p class="newsletter-desc">New reviews and articles in one email. No spam, unsubscribe anytime.</p></div>' +
-                '<a class="newsletter-btn" href="https://reeltalkhub.beehiiv.com/subscribe" target="_blank" rel="noopener">Subscribe by email</a>' +
-            '</div></section>' +
-            '<footer class="site-footer"><div class="footer-inner">' +
-                '<p class="footer-text">&copy; ' + new Date().getFullYear() + ' Reel Talk</p>' +
-                '<ul class="footer-links">' +
-                    '<li><a href="' + root + 'about.html">About</a></li>' +
-                    '<li><a href="https://boxd.it/4HvP3">Letterboxd</a></li>' +
-                    '<li><a href="https://www.instagram.com/reeltalk_hub">Instagram</a></li>' +
-                    '<li><a href="' + root + 'feed.xml">RSS</a></li>' +
-                    '<li><a href="' + root + 'support.html">Support</a></li>' +
-                    '<li><a href="' + root + 'privacy.html">Privacy</a></li>' +
-                '</ul>' +
-            '</div></footer>';
-    }
-
     /* ---------- Fetch a page as soon as its link is hovered or pressed, so it opens almost instantly ---------- */
     if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
         const rules = document.createElement('script');

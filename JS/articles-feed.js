@@ -7,7 +7,8 @@
     function longDate(iso) {
         return new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     }
-    feed.innerHTML = articles.map(function (a, i) {
+    // Usually already in the page, from tools/build.js
+    if (!feed.children.length) feed.innerHTML = articles.map(function (a, i) {
         return '<a href="' + a.url + '" class="post-card" data-type="' + a.type + '">' +
             '<div class="post-card-img-wrap">' +
                 '<img src="' + a.image + '" alt="" width="600" height="338" decoding="async" loading="' + (i < 3 ? 'eager' : 'lazy') + '">' +

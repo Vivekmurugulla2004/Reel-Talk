@@ -30,10 +30,8 @@ function rtFranchises(items) {
         });
 }
 
-document.addEventListener('DOMContentLoaded', function () {
-    const mount = document.getElementById('rt-home-dynamic');
-    if (!mount) return;
-
+/* Featured pick, picks, hidden gems and franchises. tools/build.js uses these too. */
+function rtHomeSections() {
     const all = rtBuildMediaIndex();
     const picks = all.filter(function (d) { return d.editorsPick; }).sort(function (a, b) { return a.editorsPick - b.editorsPick; });
     const hiddenGems = all.filter(function (d) { return d.hiddenGem; });
@@ -59,17 +57,17 @@ document.addEventListener('DOMContentLoaded', function () {
         '</section>';
     }
 
-    mount.innerHTML = html;
-    rtObserveReveals(mount);
+    return html;
+}
 
-    /* "48 reviews" on the browse tiles */
+/* "48 reviews" on the browse tiles */
+function rtHomeCount(kind) {
     const COUNTS = { movies: allReviews.length, games: allGames.length, comics: allComics.length, articles: allArticles.length };
-    document.querySelectorAll('[data-count]').forEach(function (el) {
-        const kind = el.dataset.count;
-        el.textContent = COUNTS[kind] + (kind === 'articles' ? ' articles' : ' reviews');
-    });
+    return COUNTS[kind] + (kind === 'articles' ? ' articles' : ' reviews');
+}
 
-    document.getElementById('recent-posts-grid').innerHTML = allArticles.slice()
+function rtLatestArticles() {
+    return allArticles.slice()
         .sort(function (a, b) { return b.date.localeCompare(a.date); })
         .slice(0, 4)
         .map(function (a) {
@@ -78,4 +76,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 '<span class="rt-eyebrow">' + a.type + '</span>' +
                 '<span class="popular-post-title">' + rtEscapeHtml(a.title) + '</span></a>';
         }).join('');
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    const mount = document.getElementById('rt-home-dynamic');
+    if (!mount) return;
+    /* Usually already in the page, from tools/build.js */
+    if (!mount.children.length) mount.innerHTML = rtHomeSections();
+    rtObserveReveals(mount);
+
+    document.querySelectorAll('[data-count]').forEach(function (el) { el.textContent = rtHomeCount(el.dataset.count); });
+
+    const recent = document.getElementById('recent-posts-grid');
+    if (!recent.children.length) recent.innerHTML = rtLatestArticles();
 });
