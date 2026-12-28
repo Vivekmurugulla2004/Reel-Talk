@@ -6,6 +6,7 @@
         games: function () { return allGames; },
         comics: function () { return allComics; }
     };
+    if (grid.children.length) return; // already in the page, from tools/build.js
     const items = FEEDS[grid.dataset.feed]();
     items.forEach(function (item, i) {
         const rating = item.rating;

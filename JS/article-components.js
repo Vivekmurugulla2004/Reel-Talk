@@ -1,4 +1,22 @@
-/* Extras for article pages: posters and review links in rankings, "More Articles", and structured data. */
+/* Extras for article pages: posters and review links in rankings, and "More Articles". */
+/* Three more articles, same kind first, newest first. tools/build.js uses it too. */
+function rtMoreArticles(article) {
+    const more = allArticles
+        .filter(function (a) { return a !== article; })
+        .sort(function (a, b) { return (b.type === article.type) - (a.type === article.type) || b.date.localeCompare(a.date); })
+        .slice(0, 3);
+    return '<div class="rt-share-row"></div><section class="more-articles"><h2 class="section-heading">More Articles</h2><div class="more-articles-grid">' +
+        more.map(function (a) {
+            return '<a href="../' + a.url + '" class="popular-post-card">' +
+                '<img src="../' + a.image + '" alt="" width="400" height="225" loading="lazy" decoding="async">' +
+                '<span class="rt-eyebrow">' + a.type + '</span>' +
+                '<span class="popular-post-title">' + rtEscapeHtml(a.title) + '</span></a>';
+        }).join('') + '</div></section>';
+}
+
+/* The ranking entries' film titles, made comparable: "Batman v. Superman" matches "Batman v Superman (2016)". */
+function rtTitleKey(t) { return t.toLowerCase().replace(/ v\. /, ' v ').replace(/[^a-z0-9]/g, ''); }
+
 (function () {
     const slug = location.pathname.split('/').pop().replace(/\.html?$/, '');
     const article = allArticles.find(function (a) { return a.url === 'Articles/' + slug + '.html'; });
@@ -7,7 +25,7 @@
     /* Rankings: link each film to its review if there is one, and fill in missing posters. */
     const entries = Array.from(document.querySelectorAll('.rank-entry'));
     if (entries.length && typeof allReviews !== 'undefined') {
-        const key = function (t) { return t.toLowerCase().replace(/ v\. /, ' v ').replace(/[^a-z0-9]/g, ''); };
+        const key = rtTitleKey;
         const reviews = {};
         allReviews.forEach(function (r) { reviews[key(r.title)] = r; });
         const showPosters = entries.some(function (e) { return e.querySelector('.rank-poster img'); });
@@ -34,30 +52,7 @@
         });
     }
 
-    /* Three more articles, same kind first, newest first. */
-    const more = allArticles
-        .filter(function (a) { return a !== article; })
-        .sort(function (a, b) { return (b.type === article.type) - (a.type === article.type) || b.date.localeCompare(a.date); })
-        .slice(0, 3);
-    document.querySelector('main').insertAdjacentHTML('beforeend',
-        '<div class="rt-share-row"></div><section class="more-articles"><h2 class="section-heading">More Articles</h2><div class="more-articles-grid">' +
-        more.map(function (a) {
-            return '<a href="../' + a.url + '" class="popular-post-card">' +
-                '<img src="../' + a.image + '" alt="" width="400" height="225" loading="lazy" decoding="async">' +
-                '<span class="rt-eyebrow">' + a.type + '</span>' +
-                '<span class="popular-post-title">' + rtEscapeHtml(a.title) + '</span></a>';
-        }).join('') + '</div></section>');
+    /* Usually already in the page, from tools/build.js */
+    if (!document.querySelector('.more-articles')) document.querySelector('main').insertAdjacentHTML('beforeend', rtMoreArticles(article));
 
-    const ld = document.createElement('script');
-    ld.type = 'application/ld+json';
-    ld.textContent = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Article',
-        headline: article.title,
-        datePublished: article.date,
-        image: 'https://reeltalkhub.com/' + encodeURI(article.image),
-        author: { '@type': 'Organization', name: 'Reel Talk' },
-        publisher: { '@type': 'Organization', name: 'Reel Talk' }
-    });
-    document.head.appendChild(ld);
 })();
